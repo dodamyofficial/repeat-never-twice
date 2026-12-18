@@ -87,23 +87,35 @@ def test_baseline_uses_archive_and_is_expensive():
     assert r_small.input_tokens < r.input_tokens
     assert r_small.outcome in ("escalated", "failed")
     assert r_small.correct is False
+    # ESCALATE (no card in the prompt) is not retried with the identical context
+    assert r_small.llm_calls == 3
 
 
-def test_context_search_results_are_sorted_by_distance_and_capped():
+def test_context_search_keeps_best_hit_and_near_ties_only():
     resp = {"match_quality": "mid", "token_savings": {"total_tokens": 100},
             "results": {"knowledge_base": [
                 {"chunk_text": "CHUNK_ALPHA", "distance": 0.9},
                 {"chunk_text": "CHUNK_BRAVO", "distance": 0.2},
                 {"chunk_text": "CHUNK_CHARLIE", "distance": 0.5},
                 {"chunk_text": "CHUNK_DELTA", "distance": 0.1},
-                {"chunk_text": "CHUNK_ECHO", "distance": 0.3}],
+                {"chunk_text": "CHUNK_ECHO", "distance": 0.105}],
                 "memory": [], "conversation": {"hits": []}}}
     ctx, summary = context_from_search(resp)
-    assert ctx.index("CHUNK_DELTA") < ctx.index("CHUNK_BRAVO") < ctx.index("CHUNK_ECHO")
-    assert "CHUNK_CHARLIE" not in ctx and "CHUNK_ALPHA" not in ctx  # closest three only
+    # the best hit plus a near-tie (<= 1.10x the best distance) only
+    assert ctx.index("CHUNK_DELTA") < ctx.index("CHUNK_ECHO")
+    assert "CHUNK_BRAVO" not in ctx and "CHUNK_CHARLIE" not in ctx and "CHUNK_ALPHA" not in ctx
     assert summary["knowledge_base_hits"] == 5
+    assert summary["knowledge_base_kept"] == 2
     assert summary["top_distance"] == 0.1
     assert summary["token_savings"] == 100
+
+
+def test_context_search_caps_kept_hits_at_three():
+    hits = [{"chunk_text": f"NEAR_{i}", "distance": 0.20 + i * 0.001} for i in range(6)]
+    ctx, summary = context_from_search(
+        {"results": {"knowledge_base": hits, "memory": [], "conversation": {"hits": []}}})
+    assert summary["knowledge_base_kept"] == 3
+    assert "NEAR_3" not in ctx and "NEAR_0" in ctx
 
 
 def test_archive_context_respects_budget():

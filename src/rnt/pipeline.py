@@ -109,7 +109,18 @@ def build_search_query(ticket: Ticket, triage_output: dict[str, Any]) -> str:
     return f"{ticket.title} {ticket.body} [{triage_output.get('category', '')}]"
 
 
-def context_from_search(resp: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+#: Maximum KB chunks handed to the specialist.
+KB_MAX_HITS = 3
+#: Keep the best KB hit and only neighbours whose distance is within this ratio of it.
+#: Before this filter the "closest 3" rule put 1-2 irrelevant resolution cards into every
+#: specialist prompt (the second hit is 1.16-2.08x the top distance on 11 of the 12
+#: repeat tickets; only T-035 is a near-tie at 1.02x).
+KB_DISTANCE_MARGIN = 1.10
+
+
+def context_from_search(resp: dict[str, Any], *,
+                        distance_margin: float = KB_DISTANCE_MARGIN,
+                        max_kb: int = KB_MAX_HITS) -> tuple[str, dict[str, Any]]:
     """Turn a Meko context_search response into the prompt context block."""
     results = resp.get("results", {}) or {}
     kb = results.get("knowledge_base") or []
@@ -118,8 +129,15 @@ def context_from_search(resp: dict[str, Any]) -> tuple[str, dict[str, Any]]:
 
     # Meko's knowledge_base bucket comes back ranked by hybrid/rerank score, not by
     # cosine distance.  For short support tickets the smallest distance is the
-    # cleanest signal, so we sort by distance and keep the closest 3 chunks.
-    kb_sorted = sorted(kb, key=lambda h: h.get("distance", 9.0))[:3]
+    # cleanest signal, so we sort by distance and keep the best hit plus any
+    # near-tie (distance within ``distance_margin`` of the best), capped at max_kb.
+    kb_ranked = sorted(kb, key=lambda h: h.get("distance", 9.0))
+    if kb_ranked:
+        best = kb_ranked[0].get("distance", 9.0)
+        kb_sorted = [h for h in kb_ranked
+                     if h.get("distance", 9.0) <= best * distance_margin][:max_kb]
+    else:
+        kb_sorted = []
 
     blocks: list[str] = []
     for i, hit in enumerate(kb_sorted, 1):
@@ -135,6 +153,7 @@ def context_from_search(resp: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     summary = {
         "match_quality": resp.get("match_quality"),
         "knowledge_base_hits": len(kb),
+        "knowledge_base_kept": len(kb_sorted),
         "memory_hits": len(mem),
         "conversation_hits": len(conv),
         "top_distance": round(min((h.get("distance", 9) for h in kb), default=None), 4)
@@ -393,9 +412,12 @@ def run_baseline(ticket: Ticket, model: DeterministicModel, archive: list[Ticket
                           (time.perf_counter() - t0) * 1000, {"output": qa.output}))
 
         verdict = qa.output.get("verdict")
-        if verdict in ("REWORK", "ESCALATE"):
-            # second pass with the same context: the agent cannot find a card in it,
-            # so the rework also fails and the ticket is escalated.
+        if verdict == "REWORK":
+            # One more pass is only worth it for a REWORK (a card was cited but a
+            # KEY_POINT was missing). ESCALATE means no approved card was in the
+            # prompt at all, so re-running the specialist with the identical context
+            # cannot change the answer - the trace showed it just doubled the prompt
+            # tokens for the same ESCALATE.
             t0 = time.perf_counter()
             sp2 = model.specialist(ticket, archive_context, tr.output,
                                    trace_step="specialist-rework")
