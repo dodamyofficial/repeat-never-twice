@@ -6,7 +6,8 @@ ContextCon (Yugabyte · Meko) entry for **Theme 02 — Never Solve It Twice**:
 *"If one agent fixed it yesterday, every agent knows it today."*
 
 - **Live dashboard / demo:** <https://repeat-never-twice.dodamy-official.workers.dev> (Cloudflare Workers, static assets, free)
-- **Demo video (2:29, 1080p):** `video/repeat-never-twice-1080p.mp4` — upload to YouTube, then paste the URL in the submission form (`SUBMISSION.md`)
+- **Demo video (2:29, 1080p):** <https://youtu.be/bGXWPyDnZrE> (public, Dodamy Studio) — local master `video/repeat-never-twice-1080p.mp4`
+- **Source code (MIT):** <https://github.com/dodamyofficial/repeat-never-twice>
 - **Meko datapack:** `contextcon-support-memory` (`1a410aa9-08a2-423b-bf96-1fcf309271bb`, FREE tier)
 - **Data:** 40 synthetic Korean support tickets · 12 recurring root causes · 16 one-off inquiries
 

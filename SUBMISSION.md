@@ -4,7 +4,7 @@
 **Theme:** 02 · Agentic support — *Never Solve It Twice*
 **Deadline:** 2027-01-17 23:59 PT = **2027-01-18 08:59 KST** (judging 1/18–24, winners 2027-02)
 **Entrant:** Dohyun In (`dodamy.official@gmail.com`) · solo
-**Status (2026-12-18):** build, benchmark, dashboard (live), presentation and demo video done — submission form filling is blocked only on GitHub repo publication + video hosting (see [Open items](#open-items)).
+**Status (2026-12-18):** build, benchmark, dashboard (live), presentation, demo video (YouTube, public) and public GitHub repository done — the only remaining step is the HackerEarth onboarding + Submit Now form (see [Open items](#open-items)).
 
 ---
 
@@ -15,9 +15,9 @@
 | **Project name** | Repeat Never Twice |
 | **Tagline** | If one agent fixed it yesterday, every agent knows it today. |
 | **Live demo (dashboard)** | **https://repeat-never-twice.dodamy-official.workers.dev** |
-| **Demo video (2:29, 1080p)** | `video/repeat-never-twice-1080p.mp4` (also `video/poster.png`) — upload to YouTube, paste the URL in the form |
+| **Demo video (2:29, 1080p)** | **https://youtu.be/bGXWPyDnZrE** — public on YouTube (Dodamy Studio, https://www.youtube.com/@DodamyStudio). Local master: `video/repeat-never-twice-1080p.mp4` (also `video/poster.png`); the 21.06 MiB YouTube upload copy is `video/repeat-never-twice-1080p-youtube.mp4` |
 | **Presentation (11 slides, PDF)** | `docs/Repeat-Never-Twice-Presentation.pdf` (edit source: `docs/presentation.html`) |
-| **Repository** | **pending** — GitHub is not connected in this workspace (`gh` → “GitHub is not connected”, vault has no `github.com` login). Source is downloadable from the live dashboard: **Source ⬇** → `source/repeat-never-twice-source.zip` |
+| **Repository** | **https://github.com/dodamyofficial/repeat-never-twice** (public, MIT). A source zip is also downloadable from the live dashboard: **Source ⬇** → `source/repeat-never-twice-source.zip` |
 | **Meko datapack** | `contextcon-support-memory` — `1a410aa9-08a2-423b-bf96-1fcf309271bb` (FREE tier, owner `dodamy.official@gmail.com`) |
 | **Day-0 snapshot datapack** | `contextcon-day0-first-time` — `a52b667f-8a0c-40ef-8dc5-8b9dc94119dd` (handbook only, for the first-time arm) |
 | **Documentation** | `README.md`, `docs/ARCHITECTURE.md`, `docs/MEKO_USAGE.md`, `results/benchmark.md` |
@@ -106,10 +106,10 @@ Playwright + ffmpeg (demo video), Meko FREE tier.
 
 | # | Field | Value to paste / upload |
 | --- | --- | --- |
-| 1 | **Video URL — Recorded Demo** | ⏳ upload `video/repeat-never-twice-1080p.mp4` (2:29, 1080p) to YouTube → paste the URL |
+| 1 | **Video URL — Recorded Demo** | **https://youtu.be/bGXWPyDnZrE** (public, 2:29, 1080p — Dodamy Studio channel) |
 | 2 | **Presentation** (upload) | `docs/Repeat-Never-Twice-Presentation.pdf` (11 slides, 16:9) |
 | 3 | **Demo Link** | `https://repeat-never-twice.dodamy-official.workers.dev` |
-| 4 | **Repository URL — Source Code** | ⏳ public GitHub repo (push this folder; add the URL here) — until then the dashboard's **Source ⬇** zip serves the same code |
+| 4 | **Repository URL — Source Code** | **https://github.com/dodamyofficial/repeat-never-twice** (public, MIT) |
 | 5 | **Documentation (optional)** | Paste the **Full description** above; attach/link `README.md`, `docs/ARCHITECTURE.md`, `docs/MEKO_USAGE.md`, `results/benchmark.md` |
 | 6 | **Publish Now** | after fields 1–4 are filled |
 
@@ -151,10 +151,10 @@ curl -s -o /dev/null -w "%{http_code}\n" https://repeat-never-twice.dodamy-offic
 
 | # | Item | Why / what is needed |
 | --- | --- | --- |
-| 1 | **GitHub repository** | `gh api user` → “GitHub is not connected”; `GH_TOKEN` is invalid; the vault has no `github.com` login. Reconnect GitHub (Pickle → GitHub connection) or create the repo and push this folder (`git init && git add . && git commit -m "Repeat Never Twice" && gh repo create repeat-never-twice --public --source . --push`). |
-| 2 | **Video URL** | Upload `video/repeat-never-twice-1080p.mp4` to YouTube (unlisted or public) and paste the link. Needs a signed-in channel (vault has `youtube.com` → `MyShiftPOV@gmail.com`). |
+| 1 | ~~GitHub repository~~ | ✅ Done — public repo https://github.com/dodamyofficial/repeat-never-twice (pushed 2026-12-18). |
+| 2 | ~~Video URL~~ | ✅ Done — public YouTube video https://youtu.be/bGXWPyDnZrE (Dodamy Studio, 2026-12-18; evidence in `evidence/youtube-*.png`). |
 | 3 | **HackerEarth onboarding / registration** | Account (`dodamy.official@gmail.com`, Google) exists, but the `/onboarding/` page ignores clicks (language chips / intention checkboxes stay `false`; React state never updates even by coordinate click, keyboard Space, Skip→step 2, fresh login). Blocked in the remote browser → the entrant must tap the chips once on a phone. Then registration (name · email · company · LinkedIn · GitHub) and the submit form above. |
-| 4 | **Submit Now** | HackerEarth “Submit Now” → theme 02 → fields 1–6. |
+| 4 | **Submit Now** | HackerEarth “Submit Now” → theme 02 → fields 1–6 (all field values above are ready: video URL, repository URL, live demo link, presentation PDF, full description). |
 
 ### Notes for the person filling the form
 
