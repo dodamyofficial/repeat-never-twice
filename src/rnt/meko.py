@@ -21,6 +21,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from . import tracing
 from .config import CACHE_FILE, DATAPACK_ID, MCP_URL
 
 
@@ -104,11 +105,14 @@ class MekoClient:
 
     # -- tool calls ----------------------------------------------------------
     def call_tool(self, tool: str, arguments: dict[str, Any], *,
-                  cache: bool = False, use_cache: bool = True) -> str:
+                  cache: bool = False, use_cache: bool = True,
+                  trace: bool = True, agent: str = "triage") -> str:
         """Call one MCP tool and return its text content.
 
         With ``cache=True`` the result of an identical earlier call is reused
         when ``use_cache`` is on (this is how the demo protects Meko quota).
+        Each call is reported as a Sentry ``gen_ai.execute_tool`` span unless
+        ``trace=False`` (bookkeeping calls such as ``track_token_usage``).
         """
         args = dict(arguments)
         if "datapack_id" in args and args["datapack_id"] is None:
@@ -116,8 +120,21 @@ class MekoClient:
         key = _cache_key(tool, args) if cache else ""
         if cache and use_cache and key in self._cache:
             self.stats["cached"] += 1
-            return self._cache[key]
+            text = self._cache[key]
+            if trace:
+                with tracing.tool_span(agent, tool, args, cache_hit=True) as sp:
+                    sp.finish(text)
+            return text
 
+        if not trace:
+            return self._call_tool(tool, args, cache=cache)
+        with tracing.tool_span(agent, tool, args, cache_hit=False) as sp:
+            text = self._call_tool(tool, args, cache=cache)
+            sp.finish(text)
+            return text
+
+    def _call_tool(self, tool: str, args: dict[str, Any], *, cache: bool) -> str:
+        key = _cache_key(tool, args) if cache else ""
         result = self._rpc({
             "jsonrpc": "2.0", "id": 2, "method": "tools/call",
             "params": {"name": tool, "arguments": args},
@@ -137,8 +154,10 @@ class MekoClient:
         return text
 
     def call_json(self, tool: str, arguments: dict[str, Any], *,
-                  cache: bool = False, use_cache: bool = True) -> dict[str, Any]:
-        text = self.call_tool(tool, arguments, cache=cache, use_cache=use_cache)
+                  cache: bool = False, use_cache: bool = True,
+                  trace: bool = True, agent: str = "triage") -> dict[str, Any]:
+        text = self.call_tool(tool, arguments, cache=cache, use_cache=use_cache,
+                              trace=trace, agent=agent)
         try:
             return json.loads(text)
         except ValueError:

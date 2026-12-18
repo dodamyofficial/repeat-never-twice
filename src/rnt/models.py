@@ -19,6 +19,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 
+from . import tracing
 from .cards import Card, fill_template, parse_cards
 from .dataset import RootCause, Ticket
 
@@ -84,41 +85,51 @@ class DeterministicModel:
         self.root_causes = root_causes
 
     # -- triage --------------------------------------------------------------
-    def triage(self, ticket: Ticket, context_block: str = "") -> ModelResult:
+    def triage(self, ticket: Ticket, context_block: str = "", *,
+               trace_step: str = "triage") -> ModelResult:
         prompt = build_triage_prompt(ticket, context_block)
-        text = ticket.text.lower()
-        scores = {
-            rc.id: sum(len(kw) + 1 for kw in rc.keywords if kw.lower() in text)
-            for rc in self.root_causes.values()
-        }
-        best_rc = max(scores, key=lambda rid: (scores[rid], -int(rid.split("-")[1])))
-        if scores[best_rc] == 0:
-            best_rc = ""
-        priority = "high" if any(k in ticket.text for k in PRIORITY_KEYWORDS) else "normal"
-        out = {
-            "category": self.root_causes[best_rc].category if best_rc else "other",
-            "root_cause": best_rc or None,
-            "priority": priority,
-        }
-        return ModelResult(prompt, json.dumps(out, ensure_ascii=False), out)
+        with tracing.chat_span("triage", trace_step, prompt,
+                               system_instructions=SYSTEM_TRIAGE) as sp:
+            text = ticket.text.lower()
+            scores = {
+                rc.id: sum(len(kw) + 1 for kw in rc.keywords if kw.lower() in text)
+                for rc in self.root_causes.values()
+            }
+            best_rc = max(scores, key=lambda rid: (scores[rid], -int(rid.split("-")[1])))
+            if scores[best_rc] == 0:
+                best_rc = ""
+            priority = "high" if any(k in ticket.text for k in PRIORITY_KEYWORDS) else "normal"
+            out = {
+                "category": self.root_causes[best_rc].category if best_rc else "other",
+                "root_cause": best_rc or None,
+                "priority": priority,
+            }
+            completion = json.dumps(out, ensure_ascii=False)
+            sp.finish(completion, output=out)
+        return ModelResult(prompt, completion, out)
 
     # -- specialist ----------------------------------------------------------
-    def specialist(self, ticket: Ticket, context_block: str, triage_output: dict) -> ModelResult:
+    def specialist(self, ticket: Ticket, context_block: str, triage_output: dict, *,
+                   trace_step: str = "specialist") -> ModelResult:
         prompt = build_specialist_prompt(ticket, context_block, triage_output)
-        cards = parse_cards(context_block)
-        card, score = self._best_card(ticket, cards, triage_output.get("root_cause"))
-        if card is not None and score >= self.MATCH_THRESHOLD:
-            answer = fill_template(card.answer_template, ticket)
-            out = {
-                "resolution_code": card.resolution_code,
-                "answer": answer,
-                "cited_ticket": card.ticket_id,
-                "match_score": round(score, 4),
-            }
-        else:
-            out = {"resolution_code": None, "answer": HOLDING_REPLY, "cited_ticket": None,
-                   "match_score": round(score, 4)}
-        return ModelResult(prompt, json.dumps(out, ensure_ascii=False), out)
+        with tracing.chat_span("specialist", trace_step, prompt,
+                               system_instructions=SYSTEM_SPECIALIST) as sp:
+            cards = parse_cards(context_block)
+            card, score = self._best_card(ticket, cards, triage_output.get("root_cause"))
+            if card is not None and score >= self.MATCH_THRESHOLD:
+                answer = fill_template(card.answer_template, ticket)
+                out = {
+                    "resolution_code": card.resolution_code,
+                    "answer": answer,
+                    "cited_ticket": card.ticket_id,
+                    "match_score": round(score, 4),
+                }
+            else:
+                out = {"resolution_code": None, "answer": HOLDING_REPLY, "cited_ticket": None,
+                       "match_score": round(score, 4)}
+            completion = json.dumps(out, ensure_ascii=False)
+            sp.finish(completion, output=out)
+        return ModelResult(prompt, completion, out)
 
     def _best_card(self, ticket: Ticket, cards: list[Card],
                    triage_root_cause: str | None) -> tuple[Card | None, float]:
@@ -150,21 +161,26 @@ class DeterministicModel:
         return best[1], best[0]
 
     # -- QA ------------------------------------------------------------------
-    def qa(self, ticket: Ticket, draft: dict, cited_card: Card | None) -> ModelResult:
+    def qa(self, ticket: Ticket, draft: dict, cited_card: Card | None, *,
+           trace_step: str = "qa") -> ModelResult:
         prompt = build_qa_prompt(ticket, draft, cited_card)
-        if not draft.get("resolution_code"):
-            out = {"verdict": "ESCALATE",
-                   "reason": "no approved resolution card matched; policy reference only"}
-        elif cited_card is None:
-            out = {"verdict": "REWORK", "reason": "cited resolution card is not in context"}
-        else:
-            missing = [kp for kp in cited_card.key_points if kp not in draft.get("answer", "")]
-            if missing:
-                out = {"verdict": "REWORK", "reason": f"KEY_POINTS missing: {', '.join(missing)}"}
+        with tracing.chat_span("qa", trace_step, prompt,
+                               system_instructions=SYSTEM_QA) as sp:
+            if not draft.get("resolution_code"):
+                out = {"verdict": "ESCALATE",
+                       "reason": "no approved resolution card matched; policy reference only"}
+            elif cited_card is None:
+                out = {"verdict": "REWORK", "reason": "cited resolution card is not in context"}
             else:
-                out = {"verdict": "PASS",
-                       "reason": f"reused {cited_card.resolution_code} from {cited_card.ticket_id}"}
-        return ModelResult(prompt, json.dumps(out, ensure_ascii=False), out)
+                missing = [kp for kp in cited_card.key_points if kp not in draft.get("answer", "")]
+                if missing:
+                    out = {"verdict": "REWORK", "reason": f"KEY_POINTS missing: {', '.join(missing)}"}
+                else:
+                    out = {"verdict": "PASS",
+                           "reason": f"reused {cited_card.resolution_code} from {cited_card.ticket_id}"}
+            completion = json.dumps(out, ensure_ascii=False)
+            sp.finish(completion, output=out)
+        return ModelResult(prompt, completion, out)
 
 
 # ---------------------------------------------------------------------------

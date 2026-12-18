@@ -19,6 +19,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
+from . import tracing
 from .cards import parse_cards
 from .config import (AGENT_QA, AGENT_SPECIALIST, AGENT_TRIAGE, DATAPACK_ID,
                      HUMAN_APPROVER)
@@ -205,60 +206,63 @@ def run_with_memory(ticket: Ticket, model: DeterministicModel, meko: MekoClient,
     retrieval_ms = 0.0
     retrieval: dict[str, Any] = {}
 
-    # 1. triage — short prompt, no context yet
-    t0 = time.perf_counter()
-    tr = model.triage(ticket)
-    steps.append(Step(AGENT_TRIAGE, "llm", "triage", tr.input_tokens, tr.output_tokens,
-                      (time.perf_counter() - t0) * 1000, {"output": tr.output}))
+    with tracing.run_trace("with_memory", ticket.id,
+                           input_text=f"[{ticket.id}] {ticket.title}\n{ticket.body}") as run_sp:
+        # 1. triage — short prompt, no context yet
+        t0 = time.perf_counter()
+        tr = model.triage(ticket)
+        steps.append(Step(AGENT_TRIAGE, "llm", "triage", tr.input_tokens, tr.output_tokens,
+                          (time.perf_counter() - t0) * 1000, {"output": tr.output}))
 
-    # 2. one Meko context_search — memory + knowledge base + conversations
-    query = build_search_query(ticket, tr.output)
-    t0 = time.perf_counter()
-    resp = meko.call_json("context_search", {
-        "query": query, "conversation_id": conversation_id,
-        "datapack_id": DATAPACK_ID, "agent_id": AGENT_TRIAGE, "limit": 5,
-    }, cache=True, use_cache=use_cache)
-    retrieval_ms = (time.perf_counter() - t0) * 1000
-    context, retrieval = context_from_search(resp)
-    retrieval["query"] = query
-    retrieval["cached"] = meko.stats["cached"] > 0 and retrieval_ms < 5
-    steps.append(Step(AGENT_TRIAGE, "tool", "context_search", duration_ms=retrieval_ms,
-                      detail={"match_quality": retrieval["match_quality"],
-                              "knowledge_base_hits": retrieval["knowledge_base_hits"],
-                              "memory_hits": retrieval["memory_hits"],
-                              "conversation_hits": retrieval["conversation_hits"],
-                              "token_savings": retrieval["token_savings"]}))
+        # 2. one Meko context_search — memory + knowledge base + conversations
+        query = build_search_query(ticket, tr.output)
+        t0 = time.perf_counter()
+        resp = meko.call_json("context_search", {
+            "query": query, "conversation_id": conversation_id,
+            "datapack_id": DATAPACK_ID, "agent_id": AGENT_TRIAGE, "limit": 5,
+        }, cache=True, use_cache=use_cache)
+        retrieval_ms = (time.perf_counter() - t0) * 1000
+        context, retrieval = context_from_search(resp)
+        retrieval["query"] = query
+        retrieval["cached"] = meko.stats["cached"] > 0 and retrieval_ms < 5
+        steps.append(Step(AGENT_TRIAGE, "tool", "context_search", duration_ms=retrieval_ms,
+                          detail={"match_quality": retrieval["match_quality"],
+                                  "knowledge_base_hits": retrieval["knowledge_base_hits"],
+                                  "memory_hits": retrieval["memory_hits"],
+                                  "conversation_hits": retrieval["conversation_hits"],
+                                  "token_savings": retrieval["token_savings"]}))
 
-    # 3. specialist — prompt is just the retrieved snippets + the ticket
-    t0 = time.perf_counter()
-    sp = model.specialist(ticket, context, tr.output)
-    steps.append(Step(AGENT_SPECIALIST, "llm", "specialist", sp.input_tokens, sp.output_tokens,
-                      (time.perf_counter() - t0) * 1000, {"output": sp.output}))
-
-    # 4. QA
-    cited = _find_card(context, sp.output.get("resolution_code"), sp.output.get("cited_ticket"))
-    t0 = time.perf_counter()
-    qa = model.qa(ticket, sp.output, cited)
-    steps.append(Step(AGENT_QA, "llm", "qa", qa.input_tokens, qa.output_tokens,
-                      (time.perf_counter() - t0) * 1000, {"output": qa.output}))
-
-    if qa.output.get("verdict") == "REWORK":
+        # 3. specialist — prompt is just the retrieved snippets + the ticket
         t0 = time.perf_counter()
         sp = model.specialist(ticket, context, tr.output)
-        steps.append(Step(AGENT_SPECIALIST, "llm", "specialist-rework",
-                          sp.input_tokens, sp.output_tokens,
+        steps.append(Step(AGENT_SPECIALIST, "llm", "specialist", sp.input_tokens, sp.output_tokens,
                           (time.perf_counter() - t0) * 1000, {"output": sp.output}))
+
+        # 4. QA
         cited = _find_card(context, sp.output.get("resolution_code"), sp.output.get("cited_ticket"))
         t0 = time.perf_counter()
         qa = model.qa(ticket, sp.output, cited)
-        steps.append(Step(AGENT_QA, "llm", "qa-recheck", qa.input_tokens, qa.output_tokens,
+        steps.append(Step(AGENT_QA, "llm", "qa", qa.input_tokens, qa.output_tokens,
                           (time.perf_counter() - t0) * 1000, {"output": qa.output}))
 
-    answer = sp.output.get("answer", "")
-    correct = is_correct(ticket, answer)
-    verdict = qa.output.get("verdict")
-    outcome = "solved" if verdict == "PASS" and correct else (
-        "escalated" if verdict == "ESCALATE" else "failed")
+        if qa.output.get("verdict") == "REWORK":
+            t0 = time.perf_counter()
+            sp = model.specialist(ticket, context, tr.output, trace_step="specialist-rework")
+            steps.append(Step(AGENT_SPECIALIST, "llm", "specialist-rework",
+                              sp.input_tokens, sp.output_tokens,
+                              (time.perf_counter() - t0) * 1000, {"output": sp.output}))
+            cited = _find_card(context, sp.output.get("resolution_code"), sp.output.get("cited_ticket"))
+            t0 = time.perf_counter()
+            qa = model.qa(ticket, sp.output, cited, trace_step="qa-recheck")
+            steps.append(Step(AGENT_QA, "llm", "qa-recheck", qa.input_tokens, qa.output_tokens,
+                              (time.perf_counter() - t0) * 1000, {"output": qa.output}))
+
+        answer = sp.output.get("answer", "")
+        correct = is_correct(ticket, answer)
+        verdict = qa.output.get("verdict")
+        outcome = "solved" if verdict == "PASS" and correct else (
+            "escalated" if verdict == "ESCALATE" else "failed")
+        run_sp.finish(answer, outcome=outcome, resolution_code=sp.output.get("resolution_code"))
     return RunResult("with_memory", ticket.id, steps, answer,
                      sp.output.get("resolution_code"), correct, outcome,
                      (time.perf_counter() - t_start) * 1000, retrieval_ms, retrieval,
@@ -286,51 +290,56 @@ def run_first_time(ticket: Ticket, model: DeterministicModel, meko: MekoClient,
     retrieval_ms = 0.0
     retrieval: dict[str, Any] = {}
 
-    t0 = time.perf_counter()
-    tr = model.triage(ticket)
-    steps.append(Step(AGENT_TRIAGE, "llm", "triage", tr.input_tokens, tr.output_tokens,
-                      (time.perf_counter() - t0) * 1000, {"output": tr.output}))
+    with tracing.run_trace("first_time", ticket.id,
+                           input_text=f"[{ticket.id}] {ticket.title}\n{ticket.body}") as run_sp:
+        t0 = time.perf_counter()
+        tr = model.triage(ticket)
+        steps.append(Step(AGENT_TRIAGE, "llm", "triage", tr.input_tokens, tr.output_tokens,
+                          (time.perf_counter() - t0) * 1000, {"output": tr.output}))
 
-    query = build_search_query(ticket, tr.output)
-    t0 = time.perf_counter()
-    resp = meko.call_json("context_search", {
-        "query": query, "conversation_id": conversation_id,
-        "datapack_id": datapack_id, "agent_id": AGENT_TRIAGE, "limit": 5,
-    }, cache=True, use_cache=use_cache)
-    retrieval_ms = (time.perf_counter() - t0) * 1000
-    context, retrieval = context_from_search(resp)
-    retrieval["query"] = query
-    retrieval["day0_datapack"] = datapack_id
-    steps.append(Step(AGENT_TRIAGE, "tool", "context_search", duration_ms=retrieval_ms,
-                      detail={"match_quality": retrieval["match_quality"],
-                              "knowledge_base_hits": retrieval["knowledge_base_hits"]}))
+        query = build_search_query(ticket, tr.output)
+        t0 = time.perf_counter()
+        resp = meko.call_json("context_search", {
+            "query": query, "conversation_id": conversation_id,
+            "datapack_id": datapack_id, "agent_id": AGENT_TRIAGE, "limit": 5,
+        }, cache=True, use_cache=use_cache)
+        retrieval_ms = (time.perf_counter() - t0) * 1000
+        context, retrieval = context_from_search(resp)
+        retrieval["query"] = query
+        retrieval["day0_datapack"] = datapack_id
+        steps.append(Step(AGENT_TRIAGE, "tool", "context_search", duration_ms=retrieval_ms,
+                          detail={"match_quality": retrieval["match_quality"],
+                                  "knowledge_base_hits": retrieval["knowledge_base_hits"]}))
 
-    t0 = time.perf_counter()
-    sp = model.specialist(ticket, context, tr.output)
-    steps.append(Step(AGENT_SPECIALIST, "llm", "specialist", sp.input_tokens, sp.output_tokens,
-                      (time.perf_counter() - t0) * 1000, {"output": sp.output}))
+        t0 = time.perf_counter()
+        sp = model.specialist(ticket, context, tr.output)
+        steps.append(Step(AGENT_SPECIALIST, "llm", "specialist", sp.input_tokens, sp.output_tokens,
+                          (time.perf_counter() - t0) * 1000, {"output": sp.output}))
 
-    cited = _find_card(context, sp.output.get("resolution_code"), sp.output.get("cited_ticket"))
-    t0 = time.perf_counter()
-    qa = model.qa(ticket, sp.output, cited)
-    steps.append(Step(AGENT_QA, "llm", "qa", qa.input_tokens, qa.output_tokens,
-                      (time.perf_counter() - t0) * 1000, {"output": qa.output}))
+        cited = _find_card(context, sp.output.get("resolution_code"), sp.output.get("cited_ticket"))
+        t0 = time.perf_counter()
+        qa = model.qa(ticket, sp.output, cited)
+        steps.append(Step(AGENT_QA, "llm", "qa", qa.input_tokens, qa.output_tokens,
+                          (time.perf_counter() - t0) * 1000, {"output": qa.output}))
 
-    verdict = qa.output.get("verdict")
-    autonomous_correct = is_correct(ticket, sp.output.get("answer", ""))
-    if verdict == "ESCALATE":
-        # a human support lead answers and approves the fix; that answer is the
-        # approved template that gets promoted to Meko (see meko_setup.py).
-        answer = ticket.gold.get("answer_ko", "")
-        steps.append(Step(HUMAN_APPROVER, "human", "escalation_review", 0, 0, 0.0,
-                          {"resolution_code": ticket.gold["resolution_code"],
-                           "approved": True, "filed_as": f"resolution_{ticket.id}_"
-                                                          f"{ticket.root_cause}.md"}))
-    else:
-        answer = sp.output.get("answer", "")
+        verdict = qa.output.get("verdict")
+        autonomous_correct = is_correct(ticket, sp.output.get("answer", ""))
+        if verdict == "ESCALATE":
+            # a human support lead answers and approves the fix; that answer is the
+            # approved template that gets promoted to Meko (see meko_setup.py).
+            answer = ticket.gold.get("answer_ko", "")
+            steps.append(Step(HUMAN_APPROVER, "human", "escalation_review", 0, 0, 0.0,
+                              {"resolution_code": ticket.gold["resolution_code"],
+                               "approved": True, "filed_as": f"resolution_{ticket.id}_"
+                                                              f"{ticket.root_cause}.md"}))
+        else:
+            answer = sp.output.get("answer", "")
 
-    correct = is_correct(ticket, answer)
-    outcome = "escalated" if verdict == "ESCALATE" else ("solved" if correct else "failed")
+        correct = is_correct(ticket, answer)
+        outcome = "escalated" if verdict == "ESCALATE" else ("solved" if correct else "failed")
+        run_sp.finish(answer, outcome=outcome,
+                      resolution_code=ticket.gold["resolution_code"] if verdict == "ESCALATE"
+                      else sp.output.get("resolution_code"))
     return RunResult("first_time", ticket.id, steps, answer,
                      ticket.gold["resolution_code"] if verdict == "ESCALATE"
                      else sp.output.get("resolution_code"),
@@ -346,55 +355,67 @@ def run_baseline(ticket: Ticket, model: DeterministicModel, archive: list[Ticket
                  context_window: int = 8000) -> RunResult:
     steps: list[Step] = []
     t_start = time.perf_counter()
+    arm_label = f"baseline-{context_window // 1000}k"
 
-    archive_context, retrieval = build_archive_context(archive, handbook, cards, context_window)
+    with tracing.run_trace(arm_label, ticket.id,
+                           input_text=f"[{ticket.id}] {ticket.title}\n{ticket.body}") as run_sp:
+        with tracing.tool_span("triage", "local_archive_scan",
+                               {"archive_tickets": len(archive),
+                                "context_window": context_window}) as tool_sp:
+            archive_context, retrieval = build_archive_context(archive, handbook, cards,
+                                                               context_window)
+            tool_sp.finish({"included_tickets": retrieval["included_tickets"],
+                            "dropped_tickets": retrieval["dropped_tickets"],
+                            "used_tokens": retrieval["used_tokens"]})
 
-    # "local archive scan" — the no-memory agent greps its own archive file
-    t0 = time.perf_counter()
-    steps.append(Step(AGENT_TRIAGE, "tool", "local_archive_scan", 0, 0,
-                      (time.perf_counter() - t0) * 1000,
-                      {"included_tickets": retrieval["included_tickets"],
-                       "dropped_tickets": retrieval["dropped_tickets"]}))
-
-    t0 = time.perf_counter()
-    tr = model.triage(ticket, archive_context)
-    steps.append(Step(AGENT_TRIAGE, "llm", "triage", tr.input_tokens, tr.output_tokens,
-                      (time.perf_counter() - t0) * 1000, {"output": tr.output}))
-
-    t0 = time.perf_counter()
-    sp = model.specialist(ticket, archive_context, tr.output)
-    steps.append(Step(AGENT_SPECIALIST, "llm", "specialist", sp.input_tokens, sp.output_tokens,
-                      (time.perf_counter() - t0) * 1000, {"output": sp.output}))
-
-    cited = _find_card(archive_context, sp.output.get("resolution_code"),
-                       sp.output.get("cited_ticket"))
-    t0 = time.perf_counter()
-    qa = model.qa(ticket, sp.output, cited)
-    steps.append(Step(AGENT_QA, "llm", "qa", qa.input_tokens, qa.output_tokens,
-                      (time.perf_counter() - t0) * 1000, {"output": qa.output}))
-
-    verdict = qa.output.get("verdict")
-    if verdict in ("REWORK", "ESCALATE"):
-        # second pass with the same context: the agent cannot find a card in it,
-        # so the rework also fails and the ticket is escalated.
+        # "local archive scan" — the no-memory agent greps its own archive file
         t0 = time.perf_counter()
-        sp2 = model.specialist(ticket, archive_context, tr.output)
-        steps.append(Step(AGENT_SPECIALIST, "llm", "specialist-rework",
-                          sp2.input_tokens, sp2.output_tokens,
-                          (time.perf_counter() - t0) * 1000, {"output": sp2.output}))
-        cited2 = _find_card(archive_context, sp2.output.get("resolution_code"),
-                            sp2.output.get("cited_ticket"))
+        steps.append(Step(AGENT_TRIAGE, "tool", "local_archive_scan", 0, 0,
+                          (time.perf_counter() - t0) * 1000,
+                          {"included_tickets": retrieval["included_tickets"],
+                           "dropped_tickets": retrieval["dropped_tickets"]}))
+
         t0 = time.perf_counter()
-        qa = model.qa(ticket, sp2.output, cited2)
-        steps.append(Step(AGENT_QA, "llm", "qa-recheck", qa.input_tokens, qa.output_tokens,
+        tr = model.triage(ticket, archive_context)
+        steps.append(Step(AGENT_TRIAGE, "llm", "triage", tr.input_tokens, tr.output_tokens,
+                          (time.perf_counter() - t0) * 1000, {"output": tr.output}))
+
+        t0 = time.perf_counter()
+        sp = model.specialist(ticket, archive_context, tr.output)
+        steps.append(Step(AGENT_SPECIALIST, "llm", "specialist", sp.input_tokens, sp.output_tokens,
+                          (time.perf_counter() - t0) * 1000, {"output": sp.output}))
+
+        cited = _find_card(archive_context, sp.output.get("resolution_code"),
+                           sp.output.get("cited_ticket"))
+        t0 = time.perf_counter()
+        qa = model.qa(ticket, sp.output, cited)
+        steps.append(Step(AGENT_QA, "llm", "qa", qa.input_tokens, qa.output_tokens,
                           (time.perf_counter() - t0) * 1000, {"output": qa.output}))
-        sp = sp2
 
-    answer = sp.output.get("answer", "")
-    correct = is_correct(ticket, answer)
-    verdict = qa.output.get("verdict")
-    outcome = "solved" if verdict == "PASS" and correct else (
-        "escalated" if verdict == "ESCALATE" else "failed")
+        verdict = qa.output.get("verdict")
+        if verdict in ("REWORK", "ESCALATE"):
+            # second pass with the same context: the agent cannot find a card in it,
+            # so the rework also fails and the ticket is escalated.
+            t0 = time.perf_counter()
+            sp2 = model.specialist(ticket, archive_context, tr.output,
+                                   trace_step="specialist-rework")
+            steps.append(Step(AGENT_SPECIALIST, "llm", "specialist-rework",
+                              sp2.input_tokens, sp2.output_tokens,
+                              (time.perf_counter() - t0) * 1000, {"output": sp2.output}))
+            cited2 = _find_card(archive_context, sp2.output.get("resolution_code"),
+                                sp2.output.get("cited_ticket"))
+            t0 = time.perf_counter()
+            qa = model.qa(ticket, sp2.output, cited2, trace_step="qa-recheck")
+            steps.append(Step(AGENT_QA, "llm", "qa-recheck", qa.input_tokens, qa.output_tokens,
+                              (time.perf_counter() - t0) * 1000, {"output": qa.output}))
+            sp = sp2
+
+        answer = sp.output.get("answer", "")
+        correct = is_correct(ticket, answer)
+        verdict = qa.output.get("verdict")
+        outcome = "solved" if verdict == "PASS" and correct else (
+            "escalated" if verdict == "ESCALATE" else "failed")
+        run_sp.finish(answer, outcome=outcome, resolution_code=sp.output.get("resolution_code"))
     return RunResult("baseline", ticket.id, steps, answer,
                      sp.output.get("resolution_code"), correct, outcome,
                      (time.perf_counter() - t_start) * 1000, 0.0, retrieval,

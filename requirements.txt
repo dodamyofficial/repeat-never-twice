@@ -1,4 +1,6 @@
 # Runtime (the MCP client itself uses only the Python standard library)
 requests>=2.31
+# Agent tracing: only sends spans when SENTRY_DSN is set (no-op otherwise)
+sentry-sdk>=3.0
 # Tests
 pytest>=8

@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
+from . import tracing
 from .cards import format_card
 from .config import (AGENT_QA, AGENT_TRIAGE, BASELINE_CONTEXT_WINDOW,
                      BASELINE_FULL_CONTEXT_WINDOW, DATAPACK_ID, HUMAN_APPROVER,
@@ -38,7 +40,7 @@ def _push_usage(client: MekoClient, conversation_id: str, run: RunResult,
         "total_tokens": run.input_tokens + run.output_tokens,
         "model": "rnt-deterministic-v1",
         "datapack_id": datapack_id,
-    })
+    }, trace=False)
 
 
 def _push_trace(client: MekoClient, conversation_id: str, ticket: Ticket,
@@ -57,13 +59,17 @@ def _push_trace(client: MekoClient, conversation_id: str, ticket: Ticket,
                                 "outcome": run.outcome, "correct": run.correct,
                                 "tokens_in": run.input_tokens, "tokens_out": run.output_tokens}),
         "datapack_id": DATAPACK_ID,
-    })
+    }, trace=False)
 
 
 def run_benchmark(client: MekoClient, *, use_cache: bool = True,
                   push_to_meko: bool = True, push_traces: bool = False,
                   state_path: Path | str = STATE_FILE,
                   results_dir: Path | str = RESULTS_DIR) -> dict[str, Any]:
+    # Sentry Agent Tracing is opt-in: set SENTRY_DSN (and RNT_TRACE_RUN to label the
+    # run, e.g. before-fix / after-fix) to ship the spans of this benchmark.
+    if os.environ.get("SENTRY_DSN") and not tracing.is_enabled():
+        tracing.init_tracing()
     tickets = __import__("rnt.dataset", fromlist=["load_tickets"]).load_tickets()
     causes = __import__("rnt.dataset", fromlist=["load_root_causes"]).load_root_causes()
     handbook = load_handbook()
