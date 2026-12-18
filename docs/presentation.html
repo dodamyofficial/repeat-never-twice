@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Repeat Never Twice — ContextCon presentation</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #080d1a; }
+  body { font-family: "Pretendard", "Noto Sans KR", "Liberation Sans", Arial, sans-serif; color: #e8eefc;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { position: relative; width: 1280px; height: 720px; overflow: hidden; page-break-after: always;
+           background: radial-gradient(800px 480px at 15% -10%, #162746 0%, transparent 60%), #080d1a;
+           padding: 54px 64px; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; }
+  .top { display:flex; justify-content:space-between; align-items:center; font-size: 13px; color:#5f7196; letter-spacing:.08em; text-transform:uppercase; font-weight:700; }
+  .top b { color:#3ee0b0; }
+  h1 { font-size: 58px; line-height: 1.1; margin: 20px 0 0; letter-spacing: -.02em; font-weight: 900; }
+  h2 { font-size: 38px; margin: 14px 0 0; letter-spacing: -.02em; font-weight: 800; }
+  h3 { font-size: 20px; margin: 0 0 8px; }
+  .grad { background: linear-gradient(90deg,#3ee0b0,#5b8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { font-size: 20px; color: #c4d1ea; margin-top: 14px; max-width: 1000px; line-height: 1.45; }
+  .muted { color: #8ea0c0; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top: 24px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; margin-top: 22px; }
+  .card { background:#111a30; border:1px solid #22314f; border-radius:14px; padding:18px 20px; }
+  .card .k { font-size: 13px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#3ee0b0; }
+  .card p { font-size: 17px; color:#c4d1ea; margin: 8px 0 0; line-height:1.42; }
+  .card.small p { font-size: 15px; }
+  .big { font-size: 40px; font-weight: 900; letter-spacing: -.02em; }
+  ul { margin: 10px 0 0; padding-left: 22px; font-size: 18px; color:#c4d1ea; line-height:1.5; }
+  li { margin-bottom: 7px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 18px; font-size: 15px; }
+  th { text-align:left; color:#5f7196; font-size: 12px; letter-spacing:.05em; text-transform:uppercase; padding: 8px 9px; border-bottom:1px solid #22314f; }
+  td { padding: 8px 9px; border-bottom:1px solid #1a2742; color:#c4d1ea; }
+  tr.hl td { background: #0f2a24; color: #c9f5e7; font-weight: 700; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .foot { margin-top: auto; display:flex; justify-content:space-between; font-size: 12.5px; color:#5f7196; border-top:1px solid #22314f; padding-top: 10px; }
+  code, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; color:#9db9ff; }
+  .flow { display:flex; gap:8px; align-items:stretch; margin-top: 22px; }
+  .flow .step { flex:1; background:#111a30; border:2px solid #2c4a8f; border-radius:12px; padding: 14px 10px; text-align:center; }
+  .flow .step .n { font-size: 12px; color:#5f7196; font-weight:800; }
+  .flow .step .nm { font-size: 15px; font-weight: 800; margin-top: 4px; }
+  .flow .step .ds { font-size: 12.5px; color:#8ea0c0; margin-top: 5px; }
+  .flow .arrow { align-self:center; font-size: 22px; color:#5f7196; font-weight: 900; }
+  .cardcode { background:#0a1326; border:1px solid #1b2b48; border-radius: 10px; padding: 16px 18px; font-family: ui-monospace, Menlo, monospace; font-size: 13.5px; line-height: 1.55; color:#a9bcdc; white-space: pre-wrap; }
+  .kv { display:flex; gap: 26px; margin-top: 18px; }
+  .kv .item { background:#111a30; border:1px solid #22314f; border-radius:12px; padding: 12px 16px; }
+  .kv .item .v { font-size: 30px; font-weight: 900; }
+  .kv .item .l { font-size: 12px; color:#8ea0c0; margin-top: 2px; }
+  .tag { display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.06em; padding:2px 8px; border-radius:999px; margin-right:4px; }
+</style>
+</head>
+<body>
+
+<!-- 1 · TITLE -->
+<section class="slide">
+  <div class="top"><span>ContextCon · Theme 02 — Never Solve It Twice</span><span><b>Repeat Never Twice</b></span></div>
+  <div style="margin-top:96px">
+    <h1 style="font-size:84px">Repeat <span class="grad">Never Twice</span></h1>
+    <p class="sub" style="font-size:26px; max-width: 900px; margin-top:22px">
+      A three-agent customer-support team that shares <b>one governed memory</b> in the Meko Context Engine.</p>
+    <div class="kv" style="margin-top:34px">
+      <div class="item"><div class="v">40</div><div class="l">synthetic Korean tickets</div></div>
+      <div class="item"><div class="v">12</div><div class="l">recurring root causes</div></div>
+      <div class="item"><div class="v">−87.7%</div><div class="l">tokens vs baseline (same accuracy)</div></div>
+      <div class="item"><div class="v">100%</div><div class="l">autonomous on repeats</div></div>
+    </div>
+    <p class="sub" style="margin-top:30px; font-size:18px">
+      Live demo <span class="mono">repeat-never-twice.dodamy-official.workers.dev</span> ·
+      Meko datapack <span class="mono">contextcon-support-memory</span> · Entrant: Dohyun In</p>
+  </div>
+  <div class="foot"><span>ContextCon 2026–27 · $10,000 · Meko Context Engine (Yugabyte)</span><span>MIT · synthetic data only</span></div>
+</section>
+
+<!-- 2 · PROBLEM -->
+<section class="slide">
+  <div class="top"><span>01 · The problem</span><span>Never Solve It Twice</span></div>
+  <h2>The same ticket keeps coming back —<br>and every new session starts from zero.</h2>
+  <div class="grid3">
+    <div class="card"><div class="k">The fix dies in the chat</div>
+      <p>An agent resolves an issue and the answer lives only in that one conversation. The next agent — or the same agent tomorrow — works it out from scratch.</p></div>
+    <div class="card"><div class="k">Cost &amp; inconsistency</div>
+      <p>Re-solving costs time, tokens and customer patience, and two agents answer the same root cause in two different ways.</p></div>
+    <div class="card"><div class="k">Stuffing doesn't scale</div>
+      <p>Putting the whole ticket archive in the prompt works until the context window overflows — then the oldest fixes silently drop out.</p></div>
+  </div>
+  <p class="sub" style="margin-top:26px">In our dataset: 40 Korean tickets → <b>12 recurring root causes</b> (30% of tickets) that return in different words.</p>
+  <div class="foot"><span>Repeat Never Twice</span><span>2 / 11</span></div>
+</section>
+
+<!-- 3 · SOLUTION -->
+<section class="slide">
+  <div class="top"><span>02 · The solution</span><span>One datapack · three agents · one gate</span></div>
+  <h2>One Meko datapack. Three agents. One human approval gate.</h2>
+  <div class="grid3">
+    <div class="card"><div class="k" style="color:#5b8cff">Triage</div>
+      <p>Classifies the Korean ticket, names the root cause, sets priority — then calls <span class="mono">context_search</span> (memory + knowledge base + conversations in one call).</p></div>
+    <div class="card"><div class="k" style="color:#b388ff">Specialist</div>
+      <p>Reuses the <b>approved resolution card</b> for that root cause and writes the Korean reply, filling the card's template with this customer's order number and amount.</p></div>
+    <div class="card"><div class="k">QA</div>
+      <p>Checks that every <span class="mono">KEY_POINT</span> of the cited card is in the answer; PASS, REWORK or ESCALATE.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card"><div class="k" style="color:#ffb648">Human support lead</div>
+      <p>Every new fix waits in the approval queue. Only an approved fix is written to Meko (<span class="mono">memory_add</span>) and promoted to shared knowledge (<span class="mono">memory_promote</span>). Rejected candidates never reach the datapack.</p></div>
+    <div class="card"><div class="k">Why it works on day N</div>
+      <p>A card approved once is reused by every agent for every later ticket with the same root cause — in a different customer's words, with their order number filled in.</p></div>
+  </div>
+  <div class="foot"><span>Repeat Never Twice</span><span>3 / 11</span></div>
+</section>
+
+<!-- 4 · HOW IT WORKS -->
+<section class="slide">
+  <div class="top"><span>03 · How it works</span><span>Meko at the core</span></div>
+  <h2>Triage → context_search → specialist → QA → human gate</h2>
+  <div class="flow">
+    <div class="step" style="border-color:#5b8cff"><div class="n">1</div><div class="nm">TRIAGE</div><div class="ds">root cause RC-NN</div></div>
+    <div class="arrow">→</div>
+    <div class="step" style="border-color:#3ee0b0"><div class="n">2</div><div class="nm">context_search</div><div class="ds">memory + KB + conversations</div></div>
+    <div class="arrow">→</div>
+    <div class="step" style="border-color:#b388ff"><div class="n">3</div><div class="nm">SPECIALIST</div><div class="ds">reuse the approved card</div></div>
+    <div class="arrow">→</div>
+    <div class="step" style="border-color:#3ee0b0"><div class="n">4</div><div class="nm">QA</div><div class="ds">KEY_POINTS + citation</div></div>
+    <div class="arrow">→</div>
+    <div class="step" style="border-color:#ffb648"><div class="n">5</div><div class="nm">HUMAN GATE</div><div class="ds">approve → memory_promote</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>The resolution card (unit of shared knowledge)</h3>
+      <div class="cardcode">RESOLUTION_CODE: SHIP-STALL-RESHIP
+ROOT_CAUSE: RC-01 · POLICY: KB-SHIP-02
+KEY_POINTS: 재발송 | 새 송장 | 추가 비용
+TICKET: T-001 · APPROVED_BY: human_support_lead
+ISSUE_TEXT: 주문한 지 열흘 됐는데 … 움직임이 없어요
+ANSWER_TEMPLATE: 안녕하세요, … 주문번호 {order} 건은 …
+                (재발송 · 새 송장 · 추가 비용)</div></div>
+    <div class="card"><h3>Meko features used</h3>
+      <ul>
+        <li><span class="mono">context_search</span> — one call, three buckets; re-sorted by cosine distance (closest 3)</li>
+        <li>Knowledge base — English handbook (22 sections) + <b>12 Korean approved cards</b></li>
+        <li><span class="mono">memory_add</span> → <span class="mono">memory_promote</span> — 12 Collective Memories</li>
+        <li>Conversations · <span class="mono">track_token_usage</span> · <span class="mono">artifact_put</span></li>
+      </ul></div>
+  </div>
+  <div class="foot"><span>Repeat Never Twice</span><span>4 / 11</span></div>
+</section>
+
+<!-- 5 · GOVERNANCE -->
+<section class="slide">
+  <div class="top"><span>04 · Governance</span><span>Human-in-the-loop</span></div>
+  <h2>Only a fix a human approved becomes shared memory.</h2>
+  <div class="grid3">
+    <div class="card"><div class="k">1 · Propose</div><p>A resolved ticket produces a candidate card and waits in the approval queue (<span class="mono">state/pending_approvals.json</span>).</p></div>
+    <div class="card"><div class="k">2 · Approve / reject</div><p>A human support lead approves or rejects it. Only approved → <span class="mono">memory_add</span> → <span class="mono">memory_promote</span> (Collective Memory) + Korean KB document.</p></div>
+    <div class="card"><div class="k">3 · Audit</div><p>Every promotion records who approved and when; the Meko trace keeps the decision; rejected candidates stay out of the datapack (tested).</p></div>
+  </div>
+  <div class="kv">
+    <div class="item"><div class="v">12</div><div class="l">proposed → approved → promoted</div></div>
+    <div class="item"><div class="v">12</div><div class="l">collective memories</div></div>
+    <div class="item"><div class="v">13</div><div class="l">KB documents (handbook + 12 cards)</div></div>
+    <div class="item"><div class="v">0 / 0</div><div class="l">pending / rejected ever promoted</div></div>
+  </div>
+  <p class="sub" style="margin-top:18px">The dashboard shows the gate: <b>AP-001 … AP-012</b>, each approved by <span class="mono">human_support_lead</span> with its memory id and promotion time.</p>
+  <div class="foot"><span>Repeat Never Twice</span><span>5 / 11</span></div>
+</section>
+
+<!-- 6 · BENCHMARK -->
+<section class="slide">
+  <div class="top"><span>05 · Measured result</span><span>12 repeat tickets per arm</span></div>
+  <h2>With Memory: <span class="grad">2,049 tokens</span> per repeat ticket — <span class="grad">−87.7%</span> <span style="font-size:24px;color:#8ea0c0">(−90.0% vs 32k)</span></h2>
+  <table>
+    <thead><tr><th>Arm</th><th class="num">In tok</th><th class="num">Out tok</th><th class="num">Total tok</th><th class="num">Steps</th><th class="num">Human</th><th class="num">Auto acc.</th><th class="num">Solved</th><th class="num">Est. model ms</th></tr></thead>
+    <tbody>
+      <tr><td>First time (day 0 — handbook only, human escalation)</td><td class="num">653</td><td class="num">143</td><td class="num">796</td><td class="num">5.00</td><td class="num">1.00</td><td class="num">0%</td><td class="num">0%</td><td class="num">6,736</td></tr>
+      <tr class="hl"><td>Repeat — With Memory (Meko context_search)</td><td class="num">1,850</td><td class="num">199</td><td class="num">2,049</td><td class="num">4.00</td><td class="num">0.00</td><td class="num">100%</td><td class="num">100%</td><td class="num">15,649</td></tr>
+      <tr><td>Baseline — no Meko, archive stuffed (8k window)</td><td class="num">16,436</td><td class="num">199</td><td class="num">16,635</td><td class="num">4.00</td><td class="num">0.00</td><td class="num">100%</td><td class="num">100%</td><td class="num">112,890</td></tr>
+      <tr><td>Baseline — no Meko, archive stuffed (32k window)</td><td class="num">20,269</td><td class="num">199</td><td class="num">20,468</td><td class="num">4.00</td><td class="num">0.00</td><td class="num">100%</td><td class="num">100%</td><td class="num">138,443</td></tr>
+      <tr><td>Baseline — no Meko, archive stuffed (4k window)</td><td class="num">9,839</td><td class="num">211</td><td class="num">10,050</td><td class="num">4.50</td><td class="num">0.00</td><td class="num">0%</td><td class="num">0%</td><td class="num">69,109</td></tr>
+    </tbody>
+  </table>
+  <p class="sub" style="font-size:16px">Same deterministic models in every arm — only the context differs. Tokens: deterministic proxy tokenizer over the exact prompt + completion. The memory arm's wall time includes the real Meko round-trip (~1.4–1.6 s per search). At a 4k window the archive overflows and the old fixes drop out: accuracy 0%.</p>
+  <div class="foot"><span>Repeat Never Twice</span><span>6 / 11</span></div>
+</section>
+
+<!-- 7 · TRACE EVIDENCE -->
+<section class="slide">
+  <div class="top"><span>06 · Evidence · ticket T-030</span><span>decision trace</span></div>
+  <h2>A repeat ticket, solved in four steps — no human.</h2>
+  <div class="grid2">
+    <div class="card"><h3>The ticket (Korean, synthetic)</h3>
+      <p>“반품 환불금에서 3천원이 빠졌어요” — 주문번호 20261202-0955, 향초를 단순 변심으로 반품했는데 환불금이 3,000원 적게 들어왔어요.</p>
+      <p style="margin-top:10px"><span class="tag" style="background:#16264d;color:#9db9ff">TRIAGE</span> RC-02 · refund · 154 in / 23 out tokens</p>
+      <p><span class="tag" style="background:#0f3329;color:#7ff0d0">CONTEXT_SEARCH</span> band <b>mid</b> · kb hits 10 · top distance <b>0.2747</b> · 1,399 ms · token_savings 10,000</p>
+      <p><span class="tag" style="background:#261a4d;color:#cfb6ff">SPECIALIST</span> reused <span class="mono">RET-SHIPPING-FEE-DEDUCT</span> from <b>T-002</b> · 1,128 in / 173 out</p>
+      <p><span class="tag" style="background:#0f3329;color:#7ff0d0">QA</span> <b>PASS</b> — every KEY_POINT cited · 664 in / 25 out</p>
+      <p style="margin-top:8px"><b>Total 1,946 + 221 tokens · 4 steps · outcome solved</b></p>
+    </div>
+    <div class="card"><h3>The same ticket, no Meko</h3>
+      <p><b>Baseline (8k window):</b> the handbook + 28 past tickets are stuffed into triage and specialist prompts → <b>16,284 in / 221 out tokens</b> for the same answer.</p>
+      <p style="margin-top:10px"><b>Baseline (4k window):</b> the seed card T-002 no longer fits → the agent falls back to a holding reply → QA ESCALATE → <b>wrong answer, 0% accuracy</b>.</p>
+      <p style="margin-top:10px"><b>Day 0 (first time):</b> no card exists; the agent hands off to a human support lead. The approved answer becomes the card — every later repeat is then solved autonomously in 4 steps.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:16px">Evidence: <span class="mono">results/benchmark.json</span> (every step of every run) and the live dashboard → Tickets → T-030.</p>
+  <div class="foot"><span>Repeat Never Twice</span><span>7 / 11</span></div>
+</section>
+
+<!-- 8 · FINDINGS -->
+<section class="slide">
+  <div class="top"><span>07 · Engineering findings</span><span>built on Meko Cloud</span></div>
+  <h2>Two findings shaped the build.</h2>
+  <div class="grid2">
+    <div class="card"><div class="k">Finding 01</div>
+      <h3 style="font-size:24px; margin-top:8px">A Korean ticket does not retrieve the English handbook</h3>
+      <p><span class="mono">context_search</span> keeps knowledge results within cosine distance 0.6. Korean queries scored 0.79+ against the English handbook (tested: 도서산간 / 정기구독 해지).</p>
+      <p><b>→ Approved cards are written in Korean</b> and filed as KB documents: Korean queries then return them at distance <b>0.22–0.49</b>. The English handbook stays the policy source, cited by code (<span class="mono">POLICY: KB-SHIP-02</span>).</p>
+    </div>
+    <div class="card"><div class="k">Finding 02</div>
+      <h3 style="font-size:24px; margin-top:8px">Promoted memories are keyword-only on Meko Cloud</h3>
+      <p>After <span class="mono">memory_promote</span> the vector distance is ≈ 1.0 for every query (<b>yugabyte/meko #548</b>) — <span class="mono">context_search</span> never returns it; only keyword search finds it.</p>
+      <p><b>→ Each approved card is ALSO filed as a knowledge-base document</b> (normal vector → retrieved). <span class="mono">memory_promote</span> is still called for Collective Memory and the audit trail.</p>
+    </div>
+  </div>
+  <p class="sub" style="font-size:16px">Both findings are documented in <span class="mono">docs/MEKO_USAGE.md</span> with the measured distances.</p>
+  <div class="foot"><span>Repeat Never Twice</span><span>8 / 11</span></div>
+</section>
+
+<!-- 9 · REPRODUCIBILITY -->
+<section class="slide">
+  <div class="top"><span>08 · Reproducibility</span><span>0원 · free tier only</span></div>
+  <h2>Every number regenerates from the repo — for free.</h2>
+  <div class="grid2">
+    <div class="card"><h3>Run it</h3>
+      <div class="cardcode">pip install -r requirements.txt
+export MEKO_API_KEY=...
+python -m rnt.cli setup       # handbook + 12 approved cards
+python -m rnt.cli day0        # day-0 snapshot datapack
+python -m rnt.cli benchmark   # results/benchmark.{json,md}
+python -m rnt.cli export-web  # web/data/data.json
+pytest -q                     # 24 tests, offline</div></div>
+    <div class="card"><h3>Guardrails</h3>
+      <ul>
+        <li><b>Quota guard:</b> every Meko read is hashed into <span class="mono">state/meko_cache.json</span>; identical repeats cost nothing (free tier = one-time 1,000 searches).</li>
+        <li><b>Deterministic models:</b> triage (keyword), specialist (TF-IDF card match), QA (KEY_POINTS) — reproducible, no paid LLM quota.</li>
+        <li><b>Tests:</b> dataset invariants, tokenizer, card parse/fill, 3-arm pipeline with a FakeMeko, approval gate, outputs.</li>
+        <li><b>Stack:</b> Python 3.12 + requests, static dashboard (no CDN), Cloudflare Workers static hosting, Meko FREE tier.</li>
+      </ul></div>
+  </div>
+  <div class="foot"><span>Repeat Never Twice</span><span>9 / 11</span></div>
+</section>
+
+<!-- 10 · LIMITS / NEXT -->
+<section class="slide">
+  <div class="top"><span>09 · Honest limits &amp; next steps</span><span>what is not included</span></div>
+  <h2>What is measured, and what is not.</h2>
+  <div class="grid2">
+    <div class="card"><h3>Limits</h3>
+      <ul>
+        <li>The benchmark model is a deterministic stand-in for an LLM. Swapping in a real model changes completion text only; the context, token accounting and QA contract stay the same.</li>
+        <li>Dataset is Korean and synthetic (fictional “Midori Studio”); no real customer data.</li>
+        <li>Retrieval thresholds are Meko Cloud defaults (distance 0.6); the dashboard is read-only static evidence — no API key in the browser.</li>
+      </ul></div>
+    <div class="card"><h3>Next</h3>
+      <ul>
+        <li>Pluggable LLM adapter (same prompts) for an A/B with a hosted model.</li>
+        <li>Real Korean → English handbook alignment when Meko adds cross-lingual embeddings.</li>
+        <li>Ticket channel webhooks (email/kakao) and a human review inbox.</li>
+        <li>“Known issue” clustering for tickets with no matching root cause.</li>
+      </ul></div>
+  </div>
+  <p class="sub" style="font-size:18px; margin-top:18px">Live demo: <span class="mono">repeat-never-twice.dodamy-official.workers.dev</span> · Video: 2:29, 1080p · Source: dashboard “Source ⬇” zip (GitHub link in the submission form)</p>
+  <div class="foot"><span>Repeat Never Twice</span><span>10 / 11</span></div>
+</section>
+
+<!-- 11 · THANK YOU -->
+<section class="slide" style="justify-content:center">
+  <div class="top"><span>ContextCon · Theme 02 — Never Solve It Twice</span><span><b>Repeat Never Twice</b></span></div>
+  <h1 style="font-size:76px; margin-top:30px">Fix it once.<br><span class="grad">Every agent knows it today.</span></h1>
+  <p class="sub" style="font-size:22px; margin-top:26px">
+    Live dashboard · <span class="mono">repeat-never-twice.dodamy-official.workers.dev</span><br>
+    Meko datapack · <span class="mono">contextcon-support-memory</span> (1a410aa9-08a2-423b-bf96-1fcf309271bb)<br>
+    Documentation · README.md · docs/ARCHITECTURE.md · docs/MEKO_USAGE.md · SUBMISSION.md</p>
+  <div class="foot"><span>MIT · all tickets synthetic</span><span>11 / 11</span></div>
+</section>
+
+</body>
+</html>

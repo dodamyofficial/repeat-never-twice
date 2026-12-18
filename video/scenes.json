@@ -1,0 +1,86 @@
+[
+  {
+    "id": "s01",
+    "kind": "title",
+    "voice": "Repeat Never Twice. A three-agent support team that shares one governed memory in the Meko Context Engine. ContextCon, theme zero two: never solve it twice.",
+    "caption": "Repeat Never Twice — three support agents, one shared memory"
+  },
+  {
+    "id": "s02",
+    "kind": "statement",
+    "voice": "Support teams solve the same problem again and again. The fix lives in one conversation, and the next agent starts from zero.",
+    "caption": "The same ticket comes back — and every new session starts from zero."
+  },
+  {
+    "id": "s03",
+    "kind": "statement",
+    "voice": "Our fix: one Meko datapack, three agents — triage, specialist and QA — and one rule. Only a fix a human approves becomes shared memory.",
+    "caption": "One Meko datapack. Three agents. One human approval gate."
+  },
+  {
+    "id": "s04",
+    "kind": "flow",
+    "voice": "Triage names the root cause. One context search pulls memory, knowledge and conversations. The specialist reuses the approved card. QA checks every key point. A human approval shares new fixes with every agent.",
+    "caption": "Triage → context_search → specialist → QA → human approval → memory_promote"
+  },
+  {
+    "id": "s05",
+    "kind": "site-hero",
+    "voice": "Here is the live dashboard. Twelve recurring root causes, forty synthetic Korean tickets, and every ticket carries its full decision trace.",
+    "caption": "40 synthetic Korean tickets · 12 recurring root causes · full decision traces"
+  },
+  {
+    "id": "s06",
+    "kind": "site-bench",
+    "voice": "With memory, a repeat ticket takes about two thousand tokens. Stuffing the archive into the prompt takes sixteen thousand six hundred — eight times more — for the same accuracy. Shrink the window to four thousand, and accuracy falls to zero.",
+    "caption": "2,049 vs 16,635 tokens — same accuracy. A 4k window: 0%."
+  },
+  {
+    "id": "s07",
+    "kind": "site-trace",
+    "voice": "Ticket T zero thirty. Triage finds root cause RC zero two. Meko returns the approved card from the earlier ticket. The specialist reuses it with this customer's order number, QA passes — no human needed.",
+    "caption": "T-030 reused the approved card from T-002 · QA PASS · no human"
+  },
+  {
+    "id": "s08",
+    "kind": "site-baseline",
+    "voice": "Switch to the baseline: no Meko, the whole archive in the prompt — sixteen thousand tokens for the same ticket. And with a four thousand token window, the answer is wrong.",
+    "caption": "Baseline: 16,284 tokens for the same ticket — and it breaks at 4k"
+  },
+  {
+    "id": "s09",
+    "kind": "site-seed",
+    "voice": "On day zero, no card exists yet. The agent hands off to a human support lead. The approved answer becomes a card, and every later repeat is solved autonomously.",
+    "caption": "Day 0: escalate → human approves → card promoted → repeats are autonomous"
+  },
+  {
+    "id": "s10",
+    "kind": "site-approval",
+    "voice": "The approval gate is the governance layer. Only fixes a human approves are written to Meko and promoted to Collective Memory. Rejected candidates never reach the datapack.",
+    "caption": "Only human-approved fixes are promoted to shared memory"
+  },
+  {
+    "id": "s11",
+    "kind": "site-meko",
+    "voice": "Inside the datapack: twelve collective memories, thirteen knowledge documents, token usage tracked for every run, conversation traces and three artifacts.",
+    "caption": "12 collective memories · 13 KB docs · traces · token usage · artifacts"
+  },
+  {
+    "id": "s12",
+    "kind": "findings",
+    "voice": "Two findings shaped the build. Korean tickets don't retrieve the English handbook past the distance cut, so approved cards are Korean. And promoted memories are keyword-only — issue five forty-eight — so each card is also filed as a knowledge-base document.",
+    "caption": "Korean cards for semantic recall · KB doc + memory_promote workaround (#548)"
+  },
+  {
+    "id": "s13",
+    "kind": "statement",
+    "voice": "Everything is reproducible for free. One command seeds the datapack, one runs the benchmark, twenty-four offline tests pass, and a response cache protects the free-tier quota.",
+    "caption": "python -m rnt.cli benchmark · pytest 24/24 · quota-safe cache"
+  },
+  {
+    "id": "s14",
+    "kind": "outro",
+    "voice": "Repeat Never Twice. Fix it once — and every agent knows it today.",
+    "caption": "Fix it once. Every agent knows it today."
+  }
+]

@@ -1,0 +1,4 @@
+# Runtime (the MCP client itself uses only the Python standard library)
+requests>=2.31
+# Tests
+pytest>=8

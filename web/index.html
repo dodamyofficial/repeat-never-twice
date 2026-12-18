@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeat Never Twice — a support team with one shared memory (ContextCon)</title>
+<meta name="description" content="Three support agents — triage, specialist, QA — share one Meko datapack. Approved fixes are promoted to collective memory and reused when the same issue comes back.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Cpath d='M46 22a16 16 0 1 0 2 20' fill='none' stroke='%233ee0b0' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M40 12l8 10-12 4z' fill='%233ee0b0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><path d="M46 22a16 16 0 1 0 2 20" fill="none" stroke-width="6" stroke-linecap="round"/><path d="M40 12l8 10-12 4z"/></svg>
+      <span>Repeat <em>Never</em> Twice</span>
+    </a>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#approval">Approval gate</a>
+      <a href="#meko">Meko usage</a>
+      <a href="#method">Method</a>
+    </nav>
+    <a class="ghost-btn" href="source/repeat-never-twice-source.zip" id="repo-link" title="Download the source (zip)">Source ⬇</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">ContextCon · Theme 02 — Never Solve It Twice · Meko Context Engine</p>
+      <h1>If one agent fixed it yesterday,<br><span class="grad">every agent knows it today.</span></h1>
+      <p class="lede">
+        <strong>Repeat Never Twice</strong> is a three-agent customer-support team —
+        <span class="tag t-triage">triage</span>
+        <span class="tag t-specialist">specialist</span>
+        <span class="tag t-qa">qa</span> —
+        that shares <em>one</em> governed memory in a Meko datapack. A fix a human approves is promoted once and
+        reused by every agent, in any language, on the next ticket with the same root cause.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#benchmark">See the measured result</a>
+        <a class="btn ghost" href="#tickets">Open a ticket trace →</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 560 360">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ee0b0"/><stop offset="1" stop-color="#5b8cff"/></linearGradient>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3ee0b0" stop-opacity=".35"/><stop offset="1" stop-color="#3ee0b0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="280" cy="180" r="150" fill="url(#glow)"/>
+        <ellipse cx="280" cy="180" rx="200" ry="128" fill="none" stroke="#233253" stroke-dasharray="4 6"/>
+        <!-- Meko core -->
+        <rect x="190" y="128" width="180" height="104" rx="16" fill="#111b33" stroke="url(#g1)" stroke-width="2"/>
+        <text x="280" y="158" text-anchor="middle" class="sv-title">MEKO DATAPACK</text>
+        <text x="280" y="182" text-anchor="middle" class="sv-sub">Context Engine</text>
+        <text x="280" y="204" text-anchor="middle" class="sv-mono">contextcon-support-memory</text>
+        <text x="280" y="222" text-anchor="middle" class="sv-mono dim">memory · knowledge · conversations</text>
+        <!-- agents -->
+        <g class="node"><circle cx="86" cy="70" r="44" fill="#13203c" stroke="#5b8cff" stroke-width="2"/><text x="86" y="66" text-anchor="middle" class="sv-agent">TRIAGE</text><text x="86" y="84" text-anchor="middle" class="sv-mono dim">context_search</text></g>
+        <g class="node"><circle cx="474" cy="70" r="44" fill="#1a1a3a" stroke="#b388ff" stroke-width="2"/><text x="474" y="66" text-anchor="middle" class="sv-agent">SPECIALIST</text><text x="474" y="84" text-anchor="middle" class="sv-mono dim">reuse card</text></g>
+        <g class="node"><circle cx="474" cy="300" r="44" fill="#122a22" stroke="#3ee0b0" stroke-width="2"/><text x="474" y="296" text-anchor="middle" class="sv-agent">QA</text><text x="474" y="314" text-anchor="middle" class="sv-mono dim">check · cite</text></g>
+        <g class="node"><circle cx="86" cy="300" r="44" fill="#2a2212" stroke="#ffb648" stroke-width="2"/><text x="86" y="296" text-anchor="middle" class="sv-agent">HUMAN</text><text x="86" y="314" text-anchor="middle" class="sv-mono dim">approve → promote</text></g>
+        <path d="M126 96 L205 138" class="wire"/><path d="M355 132 L436 92" class="wire"/>
+        <path d="M436 292 L356 226" class="wire"/><path d="M196 232 L124 282" class="wire"/>
+        <circle r="4.5" fill="#3ee0b0"><animateMotion dur="3.2s" repeatCount="indefinite" path="M126 96 L205 138"/></circle>
+        <circle r="4.5" fill="#b388ff"><animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite" path="M355 132 L436 92"/></circle>
+        <circle r="4.5" fill="#3ee0b0"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M436 292 L356 226"/></circle>
+        <circle r="4.5" fill="#ffb648"><animateMotion dur="3.2s" begin="2.4s" repeatCount="indefinite" path="M196 232 L124 282"/></circle>
+      </svg>
+    </div>
+  </section>
+
+  <section id="overview" class="section">
+    <div class="section-head">
+      <h2>Measured result</h2>
+      <p>12 recurring root causes · 40 synthetic Korean tickets · same deterministic models in every arm —
+        only the <em>context</em> they receive differs. Numbers below come from <code>results/benchmark.json</code>.</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="callout" id="headline-callout"></div>
+  </section>
+
+  <section id="benchmark" class="section">
+    <div class="section-head">
+      <h2>Baseline vs. With Memory</h2>
+      <p>Every arm runs the same 12 repeat tickets through triage → specialist → QA. Bars are average total tokens
+        (prompt + completion) per ticket.</p>
+    </div>
+    <div class="panel">
+      <div class="bars" id="token-bars"></div>
+    </div>
+    <div class="panel table-wrap">
+      <table class="bench-table" id="bench-table"></table>
+    </div>
+    <p class="fineprint" id="bench-notes"></p>
+  </section>
+
+  <section id="tickets" class="section">
+    <div class="section-head">
+      <h2>Ticket explorer &amp; decision traces</h2>
+      <p>Pick any ticket. Seeds show the <strong>first-time</strong> run (escalated to a human who approved the fix);
+         repeats show the <strong>with-memory</strong> run (Meko retrieval → reused card → QA pass) next to what a
+         no-memory baseline does.</p>
+    </div>
+    <div class="filters" id="ticket-filters"></div>
+    <div class="panel table-wrap">
+      <table class="ticket-table" id="ticket-table"></table>
+    </div>
+    <div class="panel trace-panel" id="trace-panel" hidden></div>
+  </section>
+
+  <section id="approval" class="section">
+    <div class="section-head">
+      <h2>Human approval gate</h2>
+      <p>Only a fix a human support lead approves is written to Meko (<code>memory_add</code>) and promoted to shared
+        knowledge (<code>memory_promote</code>). Rejected candidates never reach the datapack.</p>
+    </div>
+    <div class="approval-grid" id="approval-grid"></div>
+  </section>
+
+  <section id="meko" class="section">
+    <div class="section-head">
+      <h2>Inside the Meko datapack</h2>
+      <p>Everything the three agents know lives in one datapack: <code id="dp-id"></code></p>
+    </div>
+    <div class="meko-grid">
+      <div class="panel stat-panel" id="meko-counts"></div>
+      <div class="panel" id="meko-memories"></div>
+      <div class="panel" id="meko-tools"></div>
+    </div>
+  </section>
+
+  <section id="method" class="section">
+    <div class="section-head">
+      <h2>Method &amp; reproducibility</h2>
+    </div>
+    <div class="method-grid">
+      <div class="panel">
+        <h3>What is measured</h3>
+        <ul class="bullets">
+          <li><strong>Tokens</strong> — counted with a deterministic proxy tokenizer over the exact prompt and completion text (<code>rnt.tokens.estimate_tokens</code>).</li>
+          <li><strong>Steps</strong> — every LLM call, tool call and human review counted separately.</li>
+          <li><strong>Time</strong> — wall-clock ms measured on the run; the memory arm includes the real Meko round-trip. <em>est. model ms</em> = input/150 + output/60 tokens/s.</li>
+          <li><strong>Accuracy</strong> — the answer must contain every gold check term (e.g. “재발송”, “3,000원”, “MIDORI10”).</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Three arms, same models</h3>
+        <ol class="bullets">
+          <li><strong>First time (day 0)</strong> — handbook only, no approved resolution exists → the agent can only hand off to a human, who approves the answer that then becomes a card.</li>
+          <li><strong>With Memory</strong> — one <code>context_search</code> on Meko, the specialist reuses the approved card for the triaged root cause, QA passes. No human.</li>
+          <li><strong>Baseline</strong> — no Meko: the whole past-ticket archive + handbook are stuffed into the prompt up to the context window (4k / 8k / 32k).</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Run it yourself (free)</h3>
+        <pre class="code">pip install -r requirements.txt
+export MEKO_API_KEY=...
+python -m rnt.cli setup       # knowledge base + approved cards
+python -m rnt.cli day0        # day-0 snapshot datapack
+python -m rnt.cli benchmark   # results/benchmark.{json,md}
+python -m rnt.cli export-web  # this page
+pytest -q                     # test suite</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p><strong>Repeat Never Twice</strong> — ContextCon entry (Yugabyte · Meko), theme 02 “Never Solve It Twice”.</p>
+    <p class="fineprint">All tickets, customers and orders are synthetic. No real person’s data is in this demo. Code: MIT.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

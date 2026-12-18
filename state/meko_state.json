@@ -1,0 +1,240 @@
+{
+  "datapack_id": "1a410aa9-08a2-423b-bf96-1fcf309271bb",
+  "conversation_id": "da63171a7c644b278fd5884558f06aae",
+  "memories": {
+    "T-001": {
+      "memory_id": "9cbb653d-a231-4f3b-912e-2275742ceca7",
+      "resolution_code": "SHIP-STALL-RESHIP",
+      "root_cause": "RC-01",
+      "promoted_at": "2026-12-18T03:50:02+00:00"
+    },
+    "T-002": {
+      "memory_id": "15763657-2d49-4be3-b7d7-478c77f8c7b4",
+      "resolution_code": "RET-SHIPPING-FEE-DEDUCT",
+      "root_cause": "RC-02",
+      "added_at": "2026-12-18T12:53:51+09:00",
+      "promoted_at": "2026-12-18T12:53:56+09:00"
+    },
+    "T-003": {
+      "memory_id": "e8dd4c35-15ae-4eb6-8736-6efcc7636eb7",
+      "resolution_code": "ACC-EMAIL-VERIFY-RESEND",
+      "root_cause": "RC-03",
+      "added_at": "2026-12-18T12:53:51+09:00",
+      "promoted_at": "2026-12-18T12:53:56+09:00"
+    },
+    "T-004": {
+      "memory_id": "c456197d-ba96-4963-8653-049c3471e361",
+      "resolution_code": "PAY-OOS-REFUND-COUPON",
+      "root_cause": "RC-04",
+      "added_at": "2026-12-18T12:53:52+09:00",
+      "promoted_at": "2026-12-18T12:53:56+09:00"
+    },
+    "T-005": {
+      "memory_id": "8981ebd5-ba21-491d-ba83-9ecf38219e20",
+      "resolution_code": "RET-DAMAGED-RESHIP",
+      "root_cause": "RC-05",
+      "added_at": "2026-12-18T12:53:52+09:00",
+      "promoted_at": "2026-12-18T12:53:56+09:00"
+    },
+    "T-006": {
+      "memory_id": "4d4fd4fb-7b68-478e-9bf9-c9c3f41f5d5d",
+      "resolution_code": "PRD-SIZE-EXCHANGE-FREE",
+      "root_cause": "RC-06",
+      "added_at": "2026-12-18T12:53:53+09:00",
+      "promoted_at": "2026-12-18T12:53:56+09:00"
+    },
+    "T-007": {
+      "memory_id": "65393514-2d17-4647-95c2-35fda08f8ee1",
+      "resolution_code": "PAY-DUP-VOID-3TO5D",
+      "root_cause": "RC-07",
+      "added_at": "2026-12-18T12:53:53+09:00",
+      "promoted_at": "2026-12-18T12:53:56+09:00"
+    },
+    "T-008": {
+      "memory_id": "3a925cb6-52b2-4ebc-9187-3665bf642234",
+      "resolution_code": "PAY-COUPON-MINORDER-ONEONLY",
+      "root_cause": "RC-08",
+      "added_at": "2026-12-18T12:53:54+09:00",
+      "promoted_at": "2026-12-18T12:53:56+09:00"
+    },
+    "T-009": {
+      "memory_id": "99bd0d2f-8927-4762-885a-a4a069f37a57",
+      "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+      "root_cause": "RC-09",
+      "added_at": "2026-12-18T12:53:54+09:00",
+      "promoted_at": "2026-12-18T12:53:56+09:00"
+    },
+    "T-010": {
+      "memory_id": "95a65eb0-1c98-4796-9dca-be163873f5e9",
+      "resolution_code": "SHIP-ADDR-AFTER-TRACKING",
+      "root_cause": "RC-10",
+      "added_at": "2026-12-18T12:53:55+09:00",
+      "promoted_at": "2026-12-18T12:53:56+09:00"
+    },
+    "T-011": {
+      "memory_id": "f55640bb-d876-4369-9c1c-889c7392eeeb",
+      "resolution_code": "MEM-REVIEW-POINTS-MANUAL",
+      "root_cause": "RC-11",
+      "added_at": "2026-12-18T12:53:55+09:00",
+      "promoted_at": "2026-12-18T12:53:56+09:00"
+    },
+    "T-012": {
+      "memory_id": "e2005b2c-5b07-4287-ad9b-160cd90d8076",
+      "resolution_code": "MEM-SUBSCRIPTION-CANCEL-DEADLINE",
+      "root_cause": "RC-12",
+      "added_at": "2026-12-18T12:53:56+09:00",
+      "promoted_at": "2026-12-18T12:53:56+09:00"
+    }
+  },
+  "kb_docs": {
+    "midori_support_handbook_en.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/bfbcc36d686ec00c84d7456236c62fd8df0166d23e3b09e6957d78ed3d22a179/midori_support_handbook_en.md",
+      "status": "already_uploaded",
+      "uploaded_at": "2026-12-18T12:53:50+09:00"
+    },
+    "resolution_T-001_RC-01.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/1343a9c871379ae1aa4355c2d30c3641bf9c88125590eecfead4f8151a056c3d/resolution_T-001_RC-01.md",
+      "status": "already_uploaded",
+      "uploaded_at": "2026-12-18T12:53:56+09:00",
+      "ticket_id": "T-001",
+      "resolution_code": "SHIP-STALL-RESHIP"
+    },
+    "resolution_T-002_RC-02.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/252355617338f22aeec3ffaa6505684e820c6f184befc3fa074e8a5d39d8a303/resolution_T-002_RC-02.md",
+      "status": "completed",
+      "uploaded_at": "2026-12-18T12:54:00+09:00",
+      "ticket_id": "T-002",
+      "resolution_code": "RET-SHIPPING-FEE-DEDUCT"
+    },
+    "resolution_T-003_RC-03.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/c0db03beea93cb4ce58448e6331eeeacb9a09060da685d50158c8912f532843b/resolution_T-003_RC-03.md",
+      "status": "completed",
+      "uploaded_at": "2026-12-18T12:54:05+09:00",
+      "ticket_id": "T-003",
+      "resolution_code": "ACC-EMAIL-VERIFY-RESEND"
+    },
+    "resolution_T-004_RC-04.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/80d714cca68ae44e8c299e5e935c03fb41f351e9928e9abd848b472e083bd850/resolution_T-004_RC-04.md",
+      "status": "completed",
+      "uploaded_at": "2026-12-18T12:54:09+09:00",
+      "ticket_id": "T-004",
+      "resolution_code": "PAY-OOS-REFUND-COUPON"
+    },
+    "resolution_T-005_RC-05.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/36ec894935954aa02e4cb07cd2d991d427d4cc3027a4885c8ef81ffc1edee956/resolution_T-005_RC-05.md",
+      "status": "completed",
+      "uploaded_at": "2026-12-18T12:54:13+09:00",
+      "ticket_id": "T-005",
+      "resolution_code": "RET-DAMAGED-RESHIP"
+    },
+    "resolution_T-006_RC-06.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/49d369676fb7e3452e3d0a1cef4a5d91eea115de73b4408083fe97073de86f09/resolution_T-006_RC-06.md",
+      "status": "completed",
+      "uploaded_at": "2026-12-18T12:54:17+09:00",
+      "ticket_id": "T-006",
+      "resolution_code": "PRD-SIZE-EXCHANGE-FREE"
+    },
+    "resolution_T-007_RC-07.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/8f1c8f04eaa0c827c6c78bd6c5f31335adc35333e86d1b0bb270b859a2f215d5/resolution_T-007_RC-07.md",
+      "status": "completed",
+      "uploaded_at": "2026-12-18T12:54:21+09:00",
+      "ticket_id": "T-007",
+      "resolution_code": "PAY-DUP-VOID-3TO5D"
+    },
+    "resolution_T-008_RC-08.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/2251aef6467ec2e956698dfc0f26af7ca171e661a9d384519b829f0b628db46c/resolution_T-008_RC-08.md",
+      "status": "completed",
+      "uploaded_at": "2026-12-18T12:54:25+09:00",
+      "ticket_id": "T-008",
+      "resolution_code": "PAY-COUPON-MINORDER-ONEONLY"
+    },
+    "resolution_T-009_RC-09.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/1c21fbbc28279afcae5203d019f7e04577914ad56e26f741526481c02825cc80/resolution_T-009_RC-09.md",
+      "status": "completed",
+      "uploaded_at": "2026-12-18T12:54:29+09:00",
+      "ticket_id": "T-009",
+      "resolution_code": "PAY-TAXINVOICE-BY-10TH"
+    },
+    "resolution_T-010_RC-10.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/cdd0ed6dd4f4f015a393d69cdd4075889e25249ac48ac755f820efa0a99125e0/resolution_T-010_RC-10.md",
+      "status": "completed",
+      "uploaded_at": "2026-12-18T12:54:33+09:00",
+      "ticket_id": "T-010",
+      "resolution_code": "SHIP-ADDR-AFTER-TRACKING"
+    },
+    "resolution_T-011_RC-11.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/043f3d0e7b2cffe1e077edeb8138131382aafa0969035dfe02909edbcda3a813/resolution_T-011_RC-11.md",
+      "status": "completed",
+      "uploaded_at": "2026-12-18T12:54:37+09:00",
+      "ticket_id": "T-011",
+      "resolution_code": "MEM-REVIEW-POINTS-MANUAL"
+    },
+    "resolution_T-012_RC-12.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/1a410aa9-08a2-423b-bf96-1fcf309271bb/9c6c2aeaf6a28d57a7911eb4a7c1ad872dd27e156e1afd754f240cbbf6dc6a27/resolution_T-012_RC-12.md",
+      "status": "completed",
+      "uploaded_at": "2026-12-18T12:54:41+09:00",
+      "ticket_id": "T-012",
+      "resolution_code": "MEM-SUBSCRIPTION-CANCEL-DEADLINE"
+    }
+  },
+  "day0_datapack_id": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd",
+  "day0_kb_docs": {
+    "midori_support_handbook_en.md": {
+      "key": "129d721b-7462-4571-bd47-62d098612f03/a52b667f-8a0c-40ef-8dc5-8b9dc94119dd/bfbcc36d686ec00c84d7456236c62fd8df0166d23e3b09e6957d78ed3d22a179/midori_support_handbook_en.md",
+      "status": "completed",
+      "uploaded_at": "2026-12-18T12:56:18+09:00"
+    }
+  },
+  "benchmark_conversations": {
+    "first_time": "2c0644982e7b4796abf51a88c57df4e1",
+    "with_memory": "03eedc895fd646a28a777ddbf704900a"
+  },
+  "trace_pushed_tickets": [
+    "T-029",
+    "T-030",
+    "T-031",
+    "T-032",
+    "T-033",
+    "T-034",
+    "T-035",
+    "T-036",
+    "T-037",
+    "T-038",
+    "T-039",
+    "T-040"
+  ],
+  "artifacts": {
+    "benchmark_results.json": {
+      "artifact_id": "e8e081a3-bc9c-44b5-b6e0-828bed9982d0",
+      "content_hash": "69a7f6d5797f657f02dc414f5a2145578d524172c0080a60a8338aa749e25435",
+      "filename": "benchmark_results.json",
+      "content_type": "application/json",
+      "size_bytes": 211032,
+      "stored_in": "db"
+    },
+    "benchmark_results.md": {
+      "artifact_id": "71adcca7-15c4-43aa-b1fb-0bf0c9aa1481",
+      "content_hash": "d54acad059e51fe9fbdda9752b07aafe2400be737fa15fce4e06ffa7ea4f3e83",
+      "filename": "benchmark_results.md",
+      "content_type": "text/markdown",
+      "size_bytes": 1595,
+      "stored_in": "db"
+    },
+    "tickets_ko.json": {
+      "artifact_id": "df24c06f-dec8-4aa7-9ab1-de3b036c8e17",
+      "content_hash": "d566b32fd3bb53b4874248868fdd09badd02782ab0143026696e6639719e72a1",
+      "filename": "tickets_ko.json",
+      "content_type": "application/json",
+      "size_bytes": 45786,
+      "stored_in": "db"
+    }
+  },
+  "meko_counts": {
+    "memory_count": 0,
+    "learnings_count": 0,
+    "collective_memory_count": 12,
+    "knowledge_chunk_count": 47,
+    "knowledge_base_file_count": 13,
+    "shared_knowledge_count": 25
+  }
+}
