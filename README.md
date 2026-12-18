@@ -56,12 +56,16 @@ deterministic models; only the **context** each agent receives differs.
 | Arm | Runs | Avg input tok | Avg output tok | Avg total tok | Avg LLM calls | Avg tools | Avg steps | Human steps | Autonomous accuracy | Solved autonomously | Est. model ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | First time (day 0 — handbook only, human escalation) | 12 | 653 | 143 | 796 | 3.00 | 1.00 | 5.00 | 1.00 | 0% | 0% | 6,736 |
-| **Repeat — With Memory (Meko `context_search`)** | 12 | **1,850** | 199 | **2,049** | 3.00 | 1.00 | **4.00** | **0.00** | **100%** | **100%** | **15,649** |
+| **Repeat — With Memory (Meko `context_search`)** | 12 | **1,257** | 199 | **1,456** | 3.00 | 1.00 | **4.00** | **0.00** | **100%** | **100%** | **11,695** |
 | Baseline — no Meko, archive stuffed (8k window) | 12 | 16,436 | 199 | 16,635 | 3.00 | 1.00 | 4.00 | 0.00 | 100% | 100% | 112,890 |
 | Baseline — no Meko, archive stuffed (32k window) | 12 | 20,269 | 199 | 20,468 | 3.00 | 1.00 | 4.00 | 0.00 | 100% | 100% | 138,443 |
-| Baseline — no Meko, archive stuffed (4k window) | 12 | 9,839 | 211 | 10,050 | 3.50 | 1.00 | 4.50 | 0.00 | **0%** | 0% | 69,109 |
+| Baseline — no Meko, archive stuffed (4k window) | 12 | 8,784 | 181 | 8,965 | 3.00 | 1.00 | 4.00 | 0.00 | **0%** | 0% | 61,577 |
 
-- **−87.7% tokens** per repeat ticket vs the 8k-window baseline, **−90.0%** vs the 32k-window baseline, at equal accuracy.
+- **−91.2% tokens** per repeat ticket vs the 8k-window baseline, **−92.9%** vs the 32k-window baseline, at equal accuracy.
+- Numbers above are the **after-fix** run (2026-12-18). Before the Sentry-traced fixes in
+  [`docs/SENTRY_TRACING.md`](docs/SENTRY_TRACING.md) the with-memory arm was 1,850 input / 2,049
+  total tokens per ticket (−87.7% / −90.0%) and the 4k baseline ran 3.5 LLM calls / 10,050 tokens;
+  both `before-fix` and `after-fix` benchmark files are kept in `results/sentry-*.json`.
 - A 4k window (a small hosted model) **overflows**: the old approved fixes drop out of the prompt and accuracy falls to **0%**. Stuffing the archive is not just expensive — it is fragile.
 - **First time** needs a human (5 steps incl. 1 human review, 0% autonomous). Once approved and promoted, the **repeat** resolves autonomously in 4 steps.
 - The memory arm's wall-clock includes the **real Meko round-trip** (≈1.4–1.6 s per `context_search`), measured on this machine; full numbers in [`results/benchmark.md`](results/benchmark.md) and `results/benchmark.json`.
@@ -89,7 +93,20 @@ python -m rnt.cli setup          # upload the handbook, approve the 12 seeds, me
 python -m rnt.cli day0           # create the day-0 snapshot datapack (handbook only) for the first-time arm
 python -m rnt.cli benchmark      # run all three arms → results/benchmark.json + benchmark.md  (add --live to bypass the cache)
 python -m rnt.cli export-web     # build web/data/data.json for the dashboard
-pytest -q                        # 24 tests, no network needed
+pytest -q                        # 29 tests, no network needed
+```
+
+### Sentry Agent Tracing (optional, free)
+
+Every agent call, tool call and token count is a manual OpenTelemetry GenAI span
+(`gen_ai.invoke_agent` → `gen_ai.chat` / `gen_ai.execute_tool`) shipped to Sentry when `SENTRY_DSN` is
+set. See [`docs/SENTRY_TRACING.md`](docs/SENTRY_TRACING.md) for the span schema, trace IDs, screenshots
+(`evidence/sentry/`) and the before/after numbers.
+
+```shell
+export SENTRY_DSN=https://6509428d84f60b54c99d0837fbc4b3fa@o4512621493944320.ingest.us.sentry.io/4512621536411648
+export RNT_TRACE_RUN=after-fix     # Sentry environment + rnt.run attribute
+python -m rnt.cli benchmark --live --no-push
 ```
 
 Serve the dashboard locally:
@@ -109,7 +126,7 @@ measurement. Write calls are never replayed from cache.
 
 | Meko feature | Where it is used |
 | --- | --- |
-| `context_search` | one call per repeat ticket: memory + knowledge base + conversation cache in one bucket-ed response. The pipeline re-sorts the knowledge hits by cosine distance and hands the closest 3 to the specialist. |
+| `context_search` | one call per repeat ticket: memory + knowledge base + conversation cache in one bucket-ed response. The pipeline re-sorts the knowledge hits by cosine distance and keeps the best hit plus near-ties (within 1.10× its distance, max 3). |
 | Knowledge base | the English policy handbook (`data/kb/midori_support_handbook_en.md`, 22 sections, `KB-XXX-NN` codes) + **12 Korean approved resolution cards**, each a KB document (`resolution_T-001_RC-01.md` …). |
 | `memory_add` → `memory_promote` | only after a human approves a candidate (`src/rnt/approval.py`). The 12 approved cards became **12 Collective Memories** (`collective_memory_count: 12`). |
 | Conversations | one stored conversation per benchmark arm; the 12 with-memory resolutions are stored as turns (`conversation_add_message`, with reasoning + plan) so the decision trace is visible in Meko. |
@@ -157,15 +174,17 @@ src/rnt/
   cards.py                   the resolution-card format (format / parse / fill template)
   models.py                  deterministic triage / specialist / QA models + prompt builders
   pipeline.py                the 3 agents and the 3 benchmark arms (first_time / with_memory / baseline)
+  tracing.py                 manual Sentry Agent Tracing spans (gen_ai.*, opt-in via SENTRY_DSN)
   benchmark.py, metrics.py   run the benchmark, aggregate, write markdown
   approval.py                human approval gate (propose → approve/reject → mark promoted)
   web_export.py              builds web/data/data.json for the dashboard
   cli.py                     python -m rnt.cli setup | day0 | benchmark | export-web | report
 web/                         static dashboard (index.html, styles.css, app.js, data/data.json)
-tests/                       24 pytest tests (dataset, tokens/cards, models, pipeline, approval, outputs)
-results/                     benchmark.json · benchmark.md (committed evidence)
+tests/                       29 pytest tests (dataset, tokens/cards, models, pipeline, approval, outputs, tracing)
+results/                     benchmark.json · benchmark.md · sentry-before-fix.* · sentry-after-fix.*
 state/                       meko_state.json · pending_approvals.json · meko_cache.json (generated)
-docs/                        ARCHITECTURE.md · MEKO_USAGE.md
+docs/                        ARCHITECTURE.md · MEKO_USAGE.md · SENTRY_TRACING.md
+evidence/sentry/             Sentry AI Agents dashboard + trace screenshots (before/after)
 SUBMISSION.md                submission answers, video script, checklist
 video/                       demo video + poster
 ```

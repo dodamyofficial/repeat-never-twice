@@ -1,0 +1,6685 @@
+{
+  "generated_at": "2026-12-18T16:50:56+09:00",
+  "datapack_id": "1a410aa9-08a2-423b-bf96-1fcf309271bb",
+  "day0_datapack_id": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd",
+  "dataset": {
+    "tickets": 40,
+    "repeats": 12,
+    "seeds": 12,
+    "one_off": 16
+  },
+  "arms": {
+    "baseline": {
+      "runs": 12,
+      "avg_input_tokens": 16435.8,
+      "avg_output_tokens": 199.1,
+      "avg_total_tokens": 16634.8,
+      "avg_llm_calls": 3,
+      "avg_tool_calls": 1,
+      "avg_steps": 4,
+      "avg_human_steps": 0,
+      "accuracy": 1.0,
+      "final_accuracy": 1.0,
+      "solved_autonomously": 1.0,
+      "escalated": 0.0,
+      "avg_wall_ms": 8.5,
+      "avg_retrieval_ms": 0.0,
+      "avg_est_model_ms": 112889.7,
+      "total_tokens": 199618,
+      "total_wall_ms": 102.1
+    },
+    "baseline_full": {
+      "runs": 12,
+      "avg_input_tokens": 20268.7,
+      "avg_output_tokens": 199.1,
+      "avg_total_tokens": 20467.8,
+      "avg_llm_calls": 3,
+      "avg_tool_calls": 1,
+      "avg_steps": 4,
+      "avg_human_steps": 0,
+      "accuracy": 1.0,
+      "final_accuracy": 1.0,
+      "solved_autonomously": 1.0,
+      "escalated": 0.0,
+      "avg_wall_ms": 9.8,
+      "avg_retrieval_ms": 0.0,
+      "avg_est_model_ms": 138442.5,
+      "total_tokens": 245613,
+      "total_wall_ms": 117.6
+    },
+    "baseline_4k": {
+      "runs": 12,
+      "avg_input_tokens": 9839.2,
+      "avg_output_tokens": 210.8,
+      "avg_total_tokens": 10050.1,
+      "avg_llm_calls": 3.5,
+      "avg_tool_calls": 1,
+      "avg_steps": 4.5,
+      "avg_human_steps": 0,
+      "accuracy": 0.0,
+      "final_accuracy": 0.0,
+      "solved_autonomously": 0.0,
+      "escalated": 0.25,
+      "avg_wall_ms": 5.7,
+      "avg_retrieval_ms": 0.0,
+      "avg_est_model_ms": 69108.9,
+      "total_tokens": 120601,
+      "total_wall_ms": 67.9
+    },
+    "first_time": {
+      "runs": 12,
+      "avg_input_tokens": 652.8,
+      "avg_output_tokens": 143,
+      "avg_total_tokens": 795.8,
+      "avg_llm_calls": 3,
+      "avg_tool_calls": 1,
+      "avg_steps": 5,
+      "avg_human_steps": 1,
+      "accuracy": 0.0,
+      "final_accuracy": 1.0,
+      "solved_autonomously": 0.0,
+      "escalated": 1.0,
+      "avg_wall_ms": 1284.9,
+      "avg_retrieval_ms": 1283.9,
+      "avg_est_model_ms": 6735.6,
+      "total_tokens": 9550,
+      "total_wall_ms": 15419.1
+    },
+    "with_memory": {
+      "runs": 12,
+      "avg_input_tokens": 1849.6,
+      "avg_output_tokens": 199.1,
+      "avg_total_tokens": 2048.7,
+      "avg_llm_calls": 3,
+      "avg_tool_calls": 1,
+      "avg_steps": 4,
+      "avg_human_steps": 0,
+      "accuracy": 1.0,
+      "final_accuracy": 1.0,
+      "solved_autonomously": 1.0,
+      "escalated": 0.0,
+      "avg_wall_ms": 1571.1,
+      "avg_retrieval_ms": 1569.4,
+      "avg_est_model_ms": 15648.6,
+      "total_tokens": 24584,
+      "total_wall_ms": 18853.6
+    }
+  },
+  "runs": [
+    {
+      "arm": "baseline",
+      "ticket_id": "T-029",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 28,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 7830,
+          "output_tokens": 23,
+          "duration_ms": 2.13,
+          "detail": {
+            "output": {
+              "category": "shipping",
+              "root_cause": "RC-01",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 7882,
+          "output_tokens": 171,
+          "duration_ms": 3.39,
+          "detail": {
+            "output": {
+              "resolution_code": "SHIP-STALL-RESHIP",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261201-0932 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+              "cited_ticket": "T-001",
+              "match_score": 0.7713
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 675,
+          "output_tokens": 23,
+          "duration_ms": 0.29,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused SHIP-STALL-RESHIP from T-001"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261201-0932 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+      "resolution_code": "SHIP-STALL-RESHIP",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 9.4,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16387,
+      "output_tokens": 217,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 8000,
+        "used_tokens": 7663,
+        "included_tickets": 28,
+        "dropped_tickets": 0,
+        "included": [
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline",
+      "ticket_id": "T-030",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 28,
+            "dropped_tickets": 1
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 7790,
+          "output_tokens": 23,
+          "duration_ms": 2.06,
+          "detail": {
+            "output": {
+              "category": "refund",
+              "root_cause": "RC-02",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 7842,
+          "output_tokens": 173,
+          "duration_ms": 3.19,
+          "detail": {
+            "output": {
+              "resolution_code": "RET-SHIPPING-FEE-DEDUCT",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 단순 변심으로 인한 반품은 처음 배송에 사용된 배송비 3,000원을 환불 금액에서 차감합니다. 주문번호 20261202-0955 건은 상품가 32,000원에서 배송비 3,000원을 차감한 금액으로 환불 처리되었습니다. 상품 불량이나 오배송이었다면 배송비를 포함해 전액 환불해 드립니다. 이용해 주셔서 감사합니다.",
+              "cited_ticket": "T-002",
+              "match_score": 1.0752
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 652,
+          "output_tokens": 25,
+          "duration_ms": 0.32,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused RET-SHIPPING-FEE-DEDUCT from T-002"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 단순 변심으로 인한 반품은 처음 배송에 사용된 배송비 3,000원을 환불 금액에서 차감합니다. 주문번호 20261202-0955 건은 상품가 32,000원에서 배송비 3,000원을 차감한 금액으로 환불 처리되었습니다. 상품 불량이나 오배송이었다면 배송비를 포함해 전액 환불해 드립니다. 이용해 주셔서 감사합니다.",
+      "resolution_code": "RET-SHIPPING-FEE-DEDUCT",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.24,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16284,
+      "output_tokens": 221,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 8000,
+        "used_tokens": 7633,
+        "included_tickets": 28,
+        "dropped_tickets": 1,
+        "included": [
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002"
+        ],
+        "dropped": [
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "ticket_id": "T-031",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 28,
+            "dropped_tickets": 2
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 7762,
+          "output_tokens": 23,
+          "duration_ms": 2.07,
+          "detail": {
+            "output": {
+              "category": "account",
+              "root_cause": "RC-03",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 7814,
+          "output_tokens": 149,
+          "duration_ms": 3.2,
+          "detail": {
+            "output": {
+              "resolution_code": "ACC-EMAIL-VERIFY-RESEND",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 인증 메일은 발송 후 30분 동안만 유효합니다. 먼저 스팸함을 확인해 주시고, [인증 메일 다시 보내기] 버튼으로 새 링크를 받아 주세요. 그래도 10분 안에 오지 않으면 주문번호를 알려 주시면 수동으로 이메일 변경을 처리해 드리겠습니다.",
+              "cited_ticket": "T-003",
+              "match_score": 1.5807
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 607,
+          "output_tokens": 26,
+          "duration_ms": 0.26,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused ACC-EMAIL-VERIFY-RESEND from T-003"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 인증 메일은 발송 후 30분 동안만 유효합니다. 먼저 스팸함을 확인해 주시고, [인증 메일 다시 보내기] 버튼으로 새 링크를 받아 주세요. 그래도 10분 안에 오지 않으면 주문번호를 알려 주시면 수동으로 이메일 변경을 처리해 드리겠습니다.",
+      "resolution_code": "ACC-EMAIL-VERIFY-RESEND",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.17,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16183,
+      "output_tokens": 198,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 8000,
+        "used_tokens": 7610,
+        "included_tickets": 28,
+        "dropped_tickets": 2,
+        "included": [
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003"
+        ],
+        "dropped": [
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "ticket_id": "T-032",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 28,
+            "dropped_tickets": 3
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 7719,
+          "output_tokens": 23,
+          "duration_ms": 2.46,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-04",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 7771,
+          "output_tokens": 127,
+          "duration_ms": 3.07,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-OOS-REFUND-COUPON",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261203-0981 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+              "cited_ticket": "T-004",
+              "match_score": 0.7259
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 529,
+          "output_tokens": 25,
+          "duration_ms": 0.24,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-OOS-REFUND-COUPON from T-004"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261203-0981 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+      "resolution_code": "PAY-OOS-REFUND-COUPON",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.43,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16019,
+      "output_tokens": 175,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 8000,
+        "used_tokens": 7567,
+        "included_tickets": 28,
+        "dropped_tickets": 3,
+        "included": [
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004"
+        ],
+        "dropped": [
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "ticket_id": "T-033",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 28,
+            "dropped_tickets": 4
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 7721,
+          "output_tokens": 22,
+          "duration_ms": 2.01,
+          "detail": {
+            "output": {
+              "category": "refund",
+              "root_cause": "RC-05",
+              "priority": "high"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 7772,
+          "output_tokens": 162,
+          "duration_ms": 3.32,
+          "detail": {
+            "output": {
+              "resolution_code": "RET-DAMAGED-RESHIP",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 배송 중 파손으로 불편을 드려 죄송합니다. 처리를 위해 세 가지 사진을 보내 주세요: ① 겉 박스, ② 안쪽 포장재, ③ 파손된 상품. 사진 확인 후 재발송 또는 전액 환불 중 원하시는 방법으로 도와드리며, 재발송은 24시간 이내에 보내 드립니다. 택배사 보상 처리는 저희가 진행합니다.",
+              "cited_ticket": "T-005",
+              "match_score": 1.0651
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 622,
+          "output_tokens": 23,
+          "duration_ms": 0.3,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused RET-DAMAGED-RESHIP from T-005"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 배송 중 파손으로 불편을 드려 죄송합니다. 처리를 위해 세 가지 사진을 보내 주세요: ① 겉 박스, ② 안쪽 포장재, ③ 파손된 상품. 사진 확인 후 재발송 또는 전액 환불 중 원하시는 방법으로 도와드리며, 재발송은 24시간 이내에 보내 드립니다. 택배사 보상 처리는 저희가 진행합니다.",
+      "resolution_code": "RET-DAMAGED-RESHIP",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.26,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16115,
+      "output_tokens": 207,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 8000,
+        "used_tokens": 7556,
+        "included_tickets": 28,
+        "dropped_tickets": 4,
+        "included": [
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005"
+        ],
+        "dropped": [
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "ticket_id": "T-034",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 28,
+            "dropped_tickets": 5
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 7704,
+          "output_tokens": 23,
+          "duration_ms": 2.09,
+          "detail": {
+            "output": {
+              "category": "product",
+              "root_cause": "RC-06",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 7756,
+          "output_tokens": 153,
+          "duration_ms": 3.29,
+          "detail": {
+            "output": {
+              "resolution_code": "PRD-SIZE-EXCHANGE-FREE",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261206-1022의 첫 번째 사이즈 교환은 무료입니다. 수거 신청을 도와드리고 원하시는 S 사이즈로 보내 드리겠습니다. 상품은 미착용 상태여야 하며, 배송받은 날부터 7일 안에 요청해 주셔야 합니다. 두 번째 교환부터는 3,000원이 발생합니다.",
+              "cited_ticket": "T-006",
+              "match_score": 1.39
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 573,
+          "output_tokens": 24,
+          "duration_ms": 0.3,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PRD-SIZE-EXCHANGE-FREE from T-006"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261206-1022의 첫 번째 사이즈 교환은 무료입니다. 수거 신청을 도와드리고 원하시는 S 사이즈로 보내 드리겠습니다. 상품은 미착용 상태여야 하며, 배송받은 날부터 7일 안에 요청해 주셔야 합니다. 두 번째 교환부터는 3,000원이 발생합니다.",
+      "resolution_code": "PRD-SIZE-EXCHANGE-FREE",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.5,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16033,
+      "output_tokens": 200,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 8000,
+        "used_tokens": 7555,
+        "included_tickets": 28,
+        "dropped_tickets": 5,
+        "included": [
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006"
+        ],
+        "dropped": [
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "ticket_id": "T-035",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 29,
+            "dropped_tickets": 5
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 8019,
+          "output_tokens": 22,
+          "duration_ms": 2.21,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-07",
+              "priority": "high"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 8070,
+          "output_tokens": 152,
+          "duration_ms": 3.37,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-DUP-VOID-3TO5D",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 확인 결과 주문번호 20261207-1033 건이 중복 결제되어 중복 금액은 자동으로 취소 처리했습니다. 카드사 취소 반영에는 3~5영업일이 걸립니다. 5영업일이 지나도 입금되지 않으면 거래번호를 알려 주세요. 결제 담당팀에 바로 확인을 요청하겠습니다.",
+              "cited_ticket": "T-007",
+              "match_score": 1.3872
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 664,
+          "output_tokens": 24,
+          "duration_ms": 0.27,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-DUP-VOID-3TO5D from T-007"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 확인 결과 주문번호 20261207-1033 건이 중복 결제되어 중복 금액은 자동으로 취소 처리했습니다. 카드사 취소 반영에는 3~5영업일이 걸립니다. 5영업일이 지나도 입금되지 않으면 거래번호를 알려 주세요. 결제 담당팀에 바로 확인을 요청하겠습니다.",
+      "resolution_code": "PAY-DUP-VOID-3TO5D",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.73,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16753,
+      "output_tokens": 198,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 8000,
+        "used_tokens": 7867,
+        "included_tickets": 29,
+        "dropped_tickets": 5,
+        "included": [
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-004"
+        ],
+        "dropped": [
+          "T-006",
+          "T-005",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "ticket_id": "T-036",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 29,
+            "dropped_tickets": 6
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 8003,
+          "output_tokens": 23,
+          "duration_ms": 2.1,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-08",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 8055,
+          "output_tokens": 166,
+          "duration_ms": 3.19,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-COUPON-MINORDER-ONEONLY",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 쿠폰마다 최소 주문 금액이 정해져 있습니다. 주문 금액 21,000원이 해당 쿠폰의 최소 금액에 미치지 않으면 적용되지 않습니다. 또한 쿠폰은 주문당 한 장만 사용할 수 있고, 멤버십 할인과는 함께 쓸 수 없습니다. 주문 금액을 확인해 주시면 적용 가능한 쿠폰을 안내해 드리겠습니다.",
+              "cited_ticket": "T-008",
+              "match_score": 0.9546
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 686,
+          "output_tokens": 26,
+          "duration_ms": 0.27,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-COUPON-MINORDER-ONEONLY from T-008"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 쿠폰마다 최소 주문 금액이 정해져 있습니다. 주문 금액 21,000원이 해당 쿠폰의 최소 금액에 미치지 않으면 적용되지 않습니다. 또한 쿠폰은 주문당 한 장만 사용할 수 있고, 멤버십 할인과는 함께 쓸 수 없습니다. 주문 금액을 확인해 주시면 적용 가능한 쿠폰을 안내해 드리겠습니다.",
+      "resolution_code": "PAY-COUPON-MINORDER-ONEONLY",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.23,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16744,
+      "output_tokens": 215,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 8000,
+        "used_tokens": 7857,
+        "included_tickets": 29,
+        "dropped_tickets": 6,
+        "included": [
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-004"
+        ],
+        "dropped": [
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "ticket_id": "T-037",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 29,
+            "dropped_tickets": 7
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 8012,
+          "output_tokens": 23,
+          "duration_ms": 2.08,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-09",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 8064,
+          "output_tokens": 135,
+          "duration_ms": 3.22,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 세금계산서 발급을 도와드리겠습니다. 사업자등록번호, 상호(회사명), 대표자명, 받으실 이메일을 보내 주세요. 세금계산서는 다음 달 10일까지 발급됩니다. 주문번호 20261208-1044 건은 확인되었습니다.",
+              "cited_ticket": "T-009",
+              "match_score": 1.1958
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 623,
+          "output_tokens": 25,
+          "duration_ms": 0.26,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-TAXINVOICE-BY-10TH from T-009"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 세금계산서 발급을 도와드리겠습니다. 사업자등록번호, 상호(회사명), 대표자명, 받으실 이메일을 보내 주세요. 세금계산서는 다음 달 10일까지 발급됩니다. 주문번호 20261208-1044 건은 확인되었습니다.",
+      "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.44,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16699,
+      "output_tokens": 183,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 8000,
+        "used_tokens": 7868,
+        "included_tickets": 29,
+        "dropped_tickets": 7,
+        "included": [
+          "T-036",
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-007"
+        ],
+        "dropped": [
+          "T-008",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "ticket_id": "T-038",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 29,
+            "dropped_tickets": 8
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 7991,
+          "output_tokens": 23,
+          "duration_ms": 2.07,
+          "detail": {
+            "output": {
+              "category": "shipping",
+              "root_cause": "RC-10",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 8043,
+          "output_tokens": 147,
+          "duration_ms": 3.2,
+          "detail": {
+            "output": {
+              "resolution_code": "SHIP-ADDR-AFTER-TRACKING",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261211-1091은 이미 송장이 발급되어 '배송 중' 상태라 저희 쪽에서 주소를 바꿀 수 없습니다. 운송장 번호와 함께 CJ대한통운 고객센터로 직접 주소 변경을 요청해 주세요. 만약 반송 처리되면 재배송 비용 3,000원이 발생합니다.",
+              "cited_ticket": "T-010",
+              "match_score": 1.823
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 668,
+          "output_tokens": 25,
+          "duration_ms": 0.3,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused SHIP-ADDR-AFTER-TRACKING from T-010"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261211-1091은 이미 송장이 발급되어 '배송 중' 상태라 저희 쪽에서 주소를 바꿀 수 없습니다. 운송장 번호와 함께 CJ대한통운 고객센터로 직접 주소 변경을 요청해 주세요. 만약 반송 처리되면 재배송 비용 3,000원이 발생합니다.",
+      "resolution_code": "SHIP-ADDR-AFTER-TRACKING",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.49,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16702,
+      "output_tokens": 195,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 8000,
+        "used_tokens": 7829,
+        "included_tickets": 29,
+        "dropped_tickets": 8,
+        "included": [
+          "T-037",
+          "T-036",
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009"
+        ],
+        "dropped": [
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "ticket_id": "T-039",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 29,
+            "dropped_tickets": 9
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 8005,
+          "output_tokens": 23,
+          "duration_ms": 2.38,
+          "detail": {
+            "output": {
+              "category": "account",
+              "root_cause": "RC-11",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 8057,
+          "output_tokens": 138,
+          "duration_ms": 3.16,
+          "detail": {
+            "output": {
+              "resolution_code": "MEM-REVIEW-POINTS-MANUAL",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 후기 포인트는 구매확정 후 7일 안에 지급됩니다. 주문번호 20261201-0915 건은 7일이 지났음에도 포인트가 지급되지 않아, 후기를 확인한 뒤 500포인트를 수동으로 지급해 드리겠습니다. 불편을 드려 죄송합니다.",
+              "cited_ticket": "T-011",
+              "match_score": 1.3044
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 633,
+          "output_tokens": 26,
+          "duration_ms": 0.26,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused MEM-REVIEW-POINTS-MANUAL from T-011"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 후기 포인트는 구매확정 후 7일 안에 지급됩니다. 주문번호 20261201-0915 건은 7일이 지났음에도 포인트가 지급되지 않아, 후기를 확인한 뒤 500포인트를 수동으로 지급해 드리겠습니다. 불편을 드려 죄송합니다.",
+      "resolution_code": "MEM-REVIEW-POINTS-MANUAL",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.72,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16695,
+      "output_tokens": 187,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 8000,
+        "used_tokens": 7852,
+        "included_tickets": 29,
+        "dropped_tickets": 9,
+        "included": [
+          "T-038",
+          "T-037",
+          "T-036",
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010"
+        ],
+        "dropped": [
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "ticket_id": "T-040",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 29,
+            "dropped_tickets": 10
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 7963,
+          "output_tokens": 24,
+          "duration_ms": 2.09,
+          "detail": {
+            "output": {
+              "category": "subscription",
+              "root_cause": "RC-12",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 8016,
+          "output_tokens": 142,
+          "duration_ms": 3.19,
+          "detail": {
+            "output": {
+              "resolution_code": "MEM-SUBSCRIPTION-CANCEL-DEADLINE",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 미도리 케어 정기구독은 다음 결제일 3일 전까지 해지하시면 무료로 취소됩니다. 다음 결제일이 12월 20일이면 그 3일 전까지 해지해 주세요. 결제일 이후 해지는 소급 적용되지 않으니 미리 신청해 주시기 바랍니다.",
+              "cited_ticket": "T-012",
+              "match_score": 1.4183
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 636,
+          "output_tokens": 27,
+          "duration_ms": 0.26,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused MEM-SUBSCRIPTION-CANCEL-DEADLINE from T-012"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 미도리 케어 정기구독은 다음 결제일 3일 전까지 해지하시면 무료로 취소됩니다. 다음 결제일이 12월 20일이면 그 3일 전까지 해지해 주세요. 결제일 이후 해지는 소급 적용되지 않으니 미리 신청해 주시기 바랍니다.",
+      "resolution_code": "MEM-SUBSCRIPTION-CANCEL-DEADLINE",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.49,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16615,
+      "output_tokens": 193,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 8000,
+        "used_tokens": 7814,
+        "included_tickets": 29,
+        "dropped_tickets": 10,
+        "included": [
+          "T-039",
+          "T-038",
+          "T-037",
+          "T-036",
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011"
+        ],
+        "dropped": [
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline_full",
+      "ticket_id": "T-029",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 28,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 7830,
+          "output_tokens": 23,
+          "duration_ms": 2.04,
+          "detail": {
+            "output": {
+              "category": "shipping",
+              "root_cause": "RC-01",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 7882,
+          "output_tokens": 171,
+          "duration_ms": 2.96,
+          "detail": {
+            "output": {
+              "resolution_code": "SHIP-STALL-RESHIP",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261201-0932 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+              "cited_ticket": "T-001",
+              "match_score": 0.7713
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 675,
+          "output_tokens": 23,
+          "duration_ms": 0.27,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused SHIP-STALL-RESHIP from T-001"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261201-0932 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+      "resolution_code": "SHIP-STALL-RESHIP",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 7.72,
+      "retrieval_ms": 0.0,
+      "input_tokens": 16387,
+      "output_tokens": 217,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 32000,
+        "used_tokens": 7663,
+        "included_tickets": 28,
+        "dropped_tickets": 0,
+        "included": [
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline_full",
+      "ticket_id": "T-030",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 29,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 8223,
+          "output_tokens": 23,
+          "duration_ms": 2.13,
+          "detail": {
+            "output": {
+              "category": "refund",
+              "root_cause": "RC-02",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 8275,
+          "output_tokens": 173,
+          "duration_ms": 3.21,
+          "detail": {
+            "output": {
+              "resolution_code": "RET-SHIPPING-FEE-DEDUCT",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 단순 변심으로 인한 반품은 처음 배송에 사용된 배송비 3,000원을 환불 금액에서 차감합니다. 주문번호 20261202-0955 건은 상품가 32,000원에서 배송비 3,000원을 차감한 금액으로 환불 처리되었습니다. 상품 불량이나 오배송이었다면 배송비를 포함해 전액 환불해 드립니다. 이용해 주셔서 감사합니다.",
+              "cited_ticket": "T-002",
+              "match_score": 0.9737
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 756,
+          "output_tokens": 25,
+          "duration_ms": 0.29,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused RET-SHIPPING-FEE-DEDUCT from T-002"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 단순 변심으로 인한 반품은 처음 배송에 사용된 배송비 3,000원을 환불 금액에서 차감합니다. 주문번호 20261202-0955 건은 상품가 32,000원에서 배송비 3,000원을 차감한 금액으로 환불 처리되었습니다. 상품 불량이나 오배송이었다면 배송비를 포함해 전액 환불해 드립니다. 이용해 주셔서 감사합니다.",
+      "resolution_code": "RET-SHIPPING-FEE-DEDUCT",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.18,
+      "retrieval_ms": 0.0,
+      "input_tokens": 17254,
+      "output_tokens": 221,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 32000,
+        "used_tokens": 8066,
+        "included_tickets": 29,
+        "dropped_tickets": 0,
+        "included": [
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline_full",
+      "ticket_id": "T-031",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 30,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 8598,
+          "output_tokens": 23,
+          "duration_ms": 2.25,
+          "detail": {
+            "output": {
+              "category": "account",
+              "root_cause": "RC-03",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 8650,
+          "output_tokens": 149,
+          "duration_ms": 3.29,
+          "detail": {
+            "output": {
+              "resolution_code": "ACC-EMAIL-VERIFY-RESEND",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 인증 메일은 발송 후 30분 동안만 유효합니다. 먼저 스팸함을 확인해 주시고, [인증 메일 다시 보내기] 버튼으로 새 링크를 받아 주세요. 그래도 10분 안에 오지 않으면 주문번호를 알려 주시면 수동으로 이메일 변경을 처리해 드리겠습니다.",
+              "cited_ticket": "T-003",
+              "match_score": 1.4726
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 698,
+          "output_tokens": 26,
+          "duration_ms": 0.27,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused ACC-EMAIL-VERIFY-RESEND from T-003"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 인증 메일은 발송 후 30분 동안만 유효합니다. 먼저 스팸함을 확인해 주시고, [인증 메일 다시 보내기] 버튼으로 새 링크를 받아 주세요. 그래도 10분 안에 오지 않으면 주문번호를 알려 주시면 수동으로 이메일 변경을 처리해 드리겠습니다.",
+      "resolution_code": "ACC-EMAIL-VERIFY-RESEND",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.48,
+      "retrieval_ms": 0.0,
+      "input_tokens": 17946,
+      "output_tokens": 198,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 32000,
+        "used_tokens": 8447,
+        "included_tickets": 30,
+        "dropped_tickets": 0,
+        "included": [
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline_full",
+      "ticket_id": "T-032",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 31,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 8948,
+          "output_tokens": 23,
+          "duration_ms": 2.37,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-04",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 9000,
+          "output_tokens": 127,
+          "duration_ms": 3.43,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-OOS-REFUND-COUPON",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261203-0981 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+              "cited_ticket": "T-004",
+              "match_score": 0.673
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 625,
+          "output_tokens": 25,
+          "duration_ms": 0.26,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-OOS-REFUND-COUPON from T-004"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261203-0981 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+      "resolution_code": "PAY-OOS-REFUND-COUPON",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 8.86,
+      "retrieval_ms": 0.0,
+      "input_tokens": 18573,
+      "output_tokens": 175,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 32000,
+        "used_tokens": 8796,
+        "included_tickets": 31,
+        "dropped_tickets": 0,
+        "included": [
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline_full",
+      "ticket_id": "T-033",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 32,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 9271,
+          "output_tokens": 22,
+          "duration_ms": 2.46,
+          "detail": {
+            "output": {
+              "category": "refund",
+              "root_cause": "RC-05",
+              "priority": "high"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 9322,
+          "output_tokens": 162,
+          "duration_ms": 3.75,
+          "detail": {
+            "output": {
+              "resolution_code": "RET-DAMAGED-RESHIP",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 배송 중 파손으로 불편을 드려 죄송합니다. 처리를 위해 세 가지 사진을 보내 주세요: ① 겉 박스, ② 안쪽 포장재, ③ 파손된 상품. 사진 확인 후 재발송 또는 전액 환불 중 원하시는 방법으로 도와드리며, 재발송은 24시간 이내에 보내 드립니다. 택배사 보상 처리는 저희가 진행합니다.",
+              "cited_ticket": "T-005",
+              "match_score": 1.0766
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 702,
+          "output_tokens": 23,
+          "duration_ms": 0.3,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused RET-DAMAGED-RESHIP from T-005"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 배송 중 파손으로 불편을 드려 죄송합니다. 처리를 위해 세 가지 사진을 보내 주세요: ① 겉 박스, ② 안쪽 포장재, ③ 파손된 상품. 사진 확인 후 재발송 또는 전액 환불 중 원하시는 방법으로 도와드리며, 재발송은 24시간 이내에 보내 드립니다. 택배사 보상 처리는 저희가 진행합니다.",
+      "resolution_code": "RET-DAMAGED-RESHIP",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 9.44,
+      "retrieval_ms": 0.0,
+      "input_tokens": 19295,
+      "output_tokens": 207,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 32000,
+        "used_tokens": 9106,
+        "included_tickets": 32,
+        "dropped_tickets": 0,
+        "included": [
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline_full",
+      "ticket_id": "T-034",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 33,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 9628,
+          "output_tokens": 23,
+          "duration_ms": 2.55,
+          "detail": {
+            "output": {
+              "category": "product",
+              "root_cause": "RC-06",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 9680,
+          "output_tokens": 153,
+          "duration_ms": 3.75,
+          "detail": {
+            "output": {
+              "resolution_code": "PRD-SIZE-EXCHANGE-FREE",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261206-1022의 첫 번째 사이즈 교환은 무료입니다. 수거 신청을 도와드리고 원하시는 S 사이즈로 보내 드리겠습니다. 상품은 미착용 상태여야 하며, 배송받은 날부터 7일 안에 요청해 주셔야 합니다. 두 번째 교환부터는 3,000원이 발생합니다.",
+              "cited_ticket": "T-006",
+              "match_score": 1.3754
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 661,
+          "output_tokens": 24,
+          "duration_ms": 0.27,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PRD-SIZE-EXCHANGE-FREE from T-006"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261206-1022의 첫 번째 사이즈 교환은 무료입니다. 수거 신청을 도와드리고 원하시는 S 사이즈로 보내 드리겠습니다. 상품은 미착용 상태여야 하며, 배송받은 날부터 7일 안에 요청해 주셔야 합니다. 두 번째 교환부터는 3,000원이 발생합니다.",
+      "resolution_code": "PRD-SIZE-EXCHANGE-FREE",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 9.55,
+      "retrieval_ms": 0.0,
+      "input_tokens": 19969,
+      "output_tokens": 200,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 32000,
+        "used_tokens": 9479,
+        "included_tickets": 33,
+        "dropped_tickets": 0,
+        "included": [
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline_full",
+      "ticket_id": "T-035",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 34,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 9960,
+          "output_tokens": 22,
+          "duration_ms": 2.71,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-07",
+              "priority": "high"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 10011,
+          "output_tokens": 152,
+          "duration_ms": 3.92,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-DUP-VOID-3TO5D",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 확인 결과 주문번호 20261207-1033 건이 중복 결제되어 중복 금액은 자동으로 취소 처리했습니다. 카드사 취소 반영에는 3~5영업일이 걸립니다. 5영업일이 지나도 입금되지 않으면 거래번호를 알려 주세요. 결제 담당팀에 바로 확인을 요청하겠습니다.",
+              "cited_ticket": "T-007",
+              "match_score": 1.5336
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 660,
+          "output_tokens": 24,
+          "duration_ms": 0.26,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-DUP-VOID-3TO5D from T-007"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 확인 결과 주문번호 20261207-1033 건이 중복 결제되어 중복 금액은 자동으로 취소 처리했습니다. 카드사 취소 반영에는 3~5영업일이 걸립니다. 5영업일이 지나도 입금되지 않으면 거래번호를 알려 주세요. 결제 담당팀에 바로 확인을 요청하겠습니다.",
+      "resolution_code": "PAY-DUP-VOID-3TO5D",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 9.96,
+      "retrieval_ms": 0.0,
+      "input_tokens": 20631,
+      "output_tokens": 198,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 32000,
+        "used_tokens": 9808,
+        "included_tickets": 34,
+        "dropped_tickets": 0,
+        "included": [
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline_full",
+      "ticket_id": "T-036",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 35,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 10294,
+          "output_tokens": 23,
+          "duration_ms": 2.65,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-08",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 10346,
+          "output_tokens": 166,
+          "duration_ms": 3.76,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-COUPON-MINORDER-ONEONLY",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 쿠폰마다 최소 주문 금액이 정해져 있습니다. 주문 금액 21,000원이 해당 쿠폰의 최소 금액에 미치지 않으면 적용되지 않습니다. 또한 쿠폰은 주문당 한 장만 사용할 수 있고, 멤버십 할인과는 함께 쓸 수 없습니다. 주문 금액을 확인해 주시면 적용 가능한 쿠폰을 안내해 드리겠습니다.",
+              "cited_ticket": "T-008",
+              "match_score": 1.0826
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 685,
+          "output_tokens": 26,
+          "duration_ms": 0.26,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-COUPON-MINORDER-ONEONLY from T-008"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 쿠폰마다 최소 주문 금액이 정해져 있습니다. 주문 금액 21,000원이 해당 쿠폰의 최소 금액에 미치지 않으면 적용되지 않습니다. 또한 쿠폰은 주문당 한 장만 사용할 수 있고, 멤버십 할인과는 함께 쓸 수 없습니다. 주문 금액을 확인해 주시면 적용 가능한 쿠폰을 안내해 드리겠습니다.",
+      "resolution_code": "PAY-COUPON-MINORDER-ONEONLY",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 9.84,
+      "retrieval_ms": 0.0,
+      "input_tokens": 21325,
+      "output_tokens": 215,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 32000,
+        "used_tokens": 10148,
+        "included_tickets": 35,
+        "dropped_tickets": 0,
+        "included": [
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline_full",
+      "ticket_id": "T-037",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 36,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 10636,
+          "output_tokens": 23,
+          "duration_ms": 2.72,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-09",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 10688,
+          "output_tokens": 135,
+          "duration_ms": 4.31,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 세금계산서 발급을 도와드리겠습니다. 사업자등록번호, 상호(회사명), 대표자명, 받으실 이메일을 보내 주세요. 세금계산서는 다음 달 10일까지 발급됩니다. 주문번호 20261208-1044 건은 확인되었습니다.",
+              "cited_ticket": "T-009",
+              "match_score": 1.3603
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 622,
+          "output_tokens": 25,
+          "duration_ms": 0.27,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-TAXINVOICE-BY-10TH from T-009"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 세금계산서 발급을 도와드리겠습니다. 사업자등록번호, 상호(회사명), 대표자명, 받으실 이메일을 보내 주세요. 세금계산서는 다음 달 10일까지 발급됩니다. 주문번호 20261208-1044 건은 확인되었습니다.",
+      "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 10.43,
+      "retrieval_ms": 0.0,
+      "input_tokens": 21946,
+      "output_tokens": 183,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 32000,
+        "used_tokens": 10492,
+        "included_tickets": 36,
+        "dropped_tickets": 0,
+        "included": [
+          "T-036",
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline_full",
+      "ticket_id": "T-038",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 37,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 10964,
+          "output_tokens": 23,
+          "duration_ms": 2.86,
+          "detail": {
+            "output": {
+              "category": "shipping",
+              "root_cause": "RC-10",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 11016,
+          "output_tokens": 147,
+          "duration_ms": 4.37,
+          "detail": {
+            "output": {
+              "resolution_code": "SHIP-ADDR-AFTER-TRACKING",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261211-1091은 이미 송장이 발급되어 '배송 중' 상태라 저희 쪽에서 주소를 바꿀 수 없습니다. 운송장 번호와 함께 CJ대한통운 고객센터로 직접 주소 변경을 요청해 주세요. 만약 반송 처리되면 재배송 비용 3,000원이 발생합니다.",
+              "cited_ticket": "T-010",
+              "match_score": 2.1587
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 668,
+          "output_tokens": 25,
+          "duration_ms": 0.28,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused SHIP-ADDR-AFTER-TRACKING from T-010"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261211-1091은 이미 송장이 발급되어 '배송 중' 상태라 저희 쪽에서 주소를 바꿀 수 없습니다. 운송장 번호와 함께 CJ대한통운 고객센터로 직접 주소 변경을 요청해 주세요. 만약 반송 처리되면 재배송 비용 3,000원이 발생합니다.",
+      "resolution_code": "SHIP-ADDR-AFTER-TRACKING",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 10.98,
+      "retrieval_ms": 0.0,
+      "input_tokens": 22648,
+      "output_tokens": 195,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 32000,
+        "used_tokens": 10802,
+        "included_tickets": 37,
+        "dropped_tickets": 0,
+        "included": [
+          "T-037",
+          "T-036",
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline_full",
+      "ticket_id": "T-039",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 38,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 11312,
+          "output_tokens": 23,
+          "duration_ms": 3.02,
+          "detail": {
+            "output": {
+              "category": "account",
+              "root_cause": "RC-11",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 11364,
+          "output_tokens": 138,
+          "duration_ms": 4.63,
+          "detail": {
+            "output": {
+              "resolution_code": "MEM-REVIEW-POINTS-MANUAL",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 후기 포인트는 구매확정 후 7일 안에 지급됩니다. 주문번호 20261201-0915 건은 7일이 지났음에도 포인트가 지급되지 않아, 후기를 확인한 뒤 500포인트를 수동으로 지급해 드리겠습니다. 불편을 드려 죄송합니다.",
+              "cited_ticket": "T-011",
+              "match_score": 1.5451
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 633,
+          "output_tokens": 26,
+          "duration_ms": 0.28,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused MEM-REVIEW-POINTS-MANUAL from T-011"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 후기 포인트는 구매확정 후 7일 안에 지급됩니다. 주문번호 20261201-0915 건은 7일이 지났음에도 포인트가 지급되지 않아, 후기를 확인한 뒤 500포인트를 수동으로 지급해 드리겠습니다. 불편을 드려 죄송합니다.",
+      "resolution_code": "MEM-REVIEW-POINTS-MANUAL",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 11.55,
+      "retrieval_ms": 0.0,
+      "input_tokens": 23309,
+      "output_tokens": 187,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 32000,
+        "used_tokens": 11159,
+        "included_tickets": 38,
+        "dropped_tickets": 0,
+        "included": [
+          "T-038",
+          "T-037",
+          "T-036",
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline_full",
+      "ticket_id": "T-040",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 39,
+            "dropped_tickets": 0
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 11626,
+          "output_tokens": 24,
+          "duration_ms": 3.06,
+          "detail": {
+            "output": {
+              "category": "subscription",
+              "root_cause": "RC-12",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 11679,
+          "output_tokens": 142,
+          "duration_ms": 4.51,
+          "detail": {
+            "output": {
+              "resolution_code": "MEM-SUBSCRIPTION-CANCEL-DEADLINE",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 미도리 케어 정기구독은 다음 결제일 3일 전까지 해지하시면 무료로 취소됩니다. 다음 결제일이 12월 20일이면 그 3일 전까지 해지해 주세요. 결제일 이후 해지는 소급 적용되지 않으니 미리 신청해 주시기 바랍니다.",
+              "cited_ticket": "T-012",
+              "match_score": 1.7142
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 636,
+          "output_tokens": 27,
+          "duration_ms": 0.27,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused MEM-SUBSCRIPTION-CANCEL-DEADLINE from T-012"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 미도리 케어 정기구독은 다음 결제일 3일 전까지 해지하시면 무료로 취소됩니다. 다음 결제일이 12월 20일이면 그 3일 전까지 해지해 주세요. 결제일 이후 해지는 소급 적용되지 않으니 미리 신청해 주시기 바랍니다.",
+      "resolution_code": "MEM-SUBSCRIPTION-CANCEL-DEADLINE",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 12.66,
+      "retrieval_ms": 0.0,
+      "input_tokens": 23941,
+      "output_tokens": 193,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 32000,
+        "used_tokens": 11477,
+        "included_tickets": 39,
+        "dropped_tickets": 0,
+        "included": [
+          "T-039",
+          "T-038",
+          "T-037",
+          "T-036",
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ],
+        "dropped": []
+      }
+    },
+    {
+      "arm": "baseline_4k",
+      "ticket_id": "T-029",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 17,
+            "dropped_tickets": 11
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 3837,
+          "output_tokens": 23,
+          "duration_ms": 1.15,
+          "detail": {
+            "output": {
+              "category": "shipping",
+              "root_cause": "RC-01",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 3889,
+          "output_tokens": 92,
+          "duration_ms": 1.36,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0454
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 264,
+          "output_tokens": 28,
+          "duration_ms": 0.16,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist-rework",
+          "input_tokens": 3889,
+          "output_tokens": 92,
+          "duration_ms": 1.36,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0454
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa-recheck",
+          "input_tokens": 264,
+          "output_tokens": 28,
+          "duration_ms": 0.15,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+      "resolution_code": null,
+      "correct": false,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 5.92,
+      "retrieval_ms": 0.0,
+      "input_tokens": 12143,
+      "output_tokens": 263,
+      "llm_calls": 5,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 4000,
+        "used_tokens": 3670,
+        "included_tickets": 17,
+        "dropped_tickets": 11,
+        "included": [
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012"
+        ],
+        "dropped": [
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline_4k",
+      "ticket_id": "T-030",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 17,
+            "dropped_tickets": 12
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 3892,
+          "output_tokens": 23,
+          "duration_ms": 1.87,
+          "detail": {
+            "output": {
+              "category": "refund",
+              "root_cause": "RC-02",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 3944,
+          "output_tokens": 92,
+          "duration_ms": 1.61,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.067
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 255,
+          "output_tokens": 28,
+          "duration_ms": 0.17,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist-rework",
+          "input_tokens": 3944,
+          "output_tokens": 92,
+          "duration_ms": 1.44,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.067
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa-recheck",
+          "input_tokens": 255,
+          "output_tokens": 28,
+          "duration_ms": 0.15,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+      "resolution_code": null,
+      "correct": false,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 7.08,
+      "retrieval_ms": 0.0,
+      "input_tokens": 12290,
+      "output_tokens": 263,
+      "llm_calls": 5,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 4000,
+        "used_tokens": 3735,
+        "included_tickets": 17,
+        "dropped_tickets": 12,
+        "included": [
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013"
+        ],
+        "dropped": [
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline_4k",
+      "ticket_id": "T-031",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 15,
+            "dropped_tickets": 15
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 4005,
+          "output_tokens": 23,
+          "duration_ms": 1.16,
+          "detail": {
+            "output": {
+              "category": "account",
+              "root_cause": "RC-03",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 4057,
+          "output_tokens": 92,
+          "duration_ms": 1.54,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0935
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 249,
+          "output_tokens": 28,
+          "duration_ms": 0.15,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist-rework",
+          "input_tokens": 4057,
+          "output_tokens": 92,
+          "duration_ms": 1.57,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0935
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa-recheck",
+          "input_tokens": 249,
+          "output_tokens": 28,
+          "duration_ms": 0.15,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+      "resolution_code": null,
+      "correct": false,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 6.34,
+      "retrieval_ms": 0.0,
+      "input_tokens": 12617,
+      "output_tokens": 263,
+      "llm_calls": 5,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 4000,
+        "used_tokens": 3853,
+        "included_tickets": 15,
+        "dropped_tickets": 15,
+        "included": [
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016"
+        ],
+        "dropped": [
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline_4k",
+      "ticket_id": "T-032",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 13,
+            "dropped_tickets": 18
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 4085,
+          "output_tokens": 23,
+          "duration_ms": 1.18,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-04",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 4137,
+          "output_tokens": 171,
+          "duration_ms": 1.65,
+          "detail": {
+            "output": {
+              "resolution_code": "SHIP-STALL-RESHIP",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261203-0981 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+              "cited_ticket": "T-029",
+              "match_score": 0.2295
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 1500,
+          "output_tokens": 23,
+          "duration_ms": 0.45,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused SHIP-STALL-RESHIP from T-029"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261203-0981 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+      "resolution_code": "SHIP-STALL-RESHIP",
+      "correct": false,
+      "autonomous_correct": false,
+      "outcome": "failed",
+      "wall_ms": 5.35,
+      "retrieval_ms": 0.0,
+      "input_tokens": 9722,
+      "output_tokens": 217,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 4000,
+        "used_tokens": 3933,
+        "included_tickets": 13,
+        "dropped_tickets": 18,
+        "included": [
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019"
+        ],
+        "dropped": [
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline_4k",
+      "ticket_id": "T-033",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 10,
+            "dropped_tickets": 22
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 4075,
+          "output_tokens": 22,
+          "duration_ms": 1.19,
+          "detail": {
+            "output": {
+              "category": "refund",
+              "root_cause": "RC-05",
+              "priority": "high"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 4126,
+          "output_tokens": 171,
+          "duration_ms": 1.68,
+          "detail": {
+            "output": {
+              "resolution_code": "SHIP-STALL-RESHIP",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261202-0977 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+              "cited_ticket": "T-029",
+              "match_score": 0.1848
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 1180,
+          "output_tokens": 23,
+          "duration_ms": 0.37,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused SHIP-STALL-RESHIP from T-029"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261202-0977 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+      "resolution_code": "SHIP-STALL-RESHIP",
+      "correct": false,
+      "autonomous_correct": false,
+      "outcome": "failed",
+      "wall_ms": 5.32,
+      "retrieval_ms": 0.0,
+      "input_tokens": 9381,
+      "output_tokens": 216,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 4000,
+        "used_tokens": 3910,
+        "included_tickets": 10,
+        "dropped_tickets": 22,
+        "included": [
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023"
+        ],
+        "dropped": [
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline_4k",
+      "ticket_id": "T-034",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 7,
+            "dropped_tickets": 26
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 4084,
+          "output_tokens": 23,
+          "duration_ms": 1.17,
+          "detail": {
+            "output": {
+              "category": "product",
+              "root_cause": "RC-06",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 4136,
+          "output_tokens": 171,
+          "duration_ms": 1.67,
+          "detail": {
+            "output": {
+              "resolution_code": "SHIP-STALL-RESHIP",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261206-1022 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+              "cited_ticket": "T-029",
+              "match_score": 0.3749
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 817,
+          "output_tokens": 23,
+          "duration_ms": 0.29,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused SHIP-STALL-RESHIP from T-029"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261206-1022 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+      "resolution_code": "SHIP-STALL-RESHIP",
+      "correct": false,
+      "autonomous_correct": false,
+      "outcome": "failed",
+      "wall_ms": 5.21,
+      "retrieval_ms": 0.0,
+      "input_tokens": 9037,
+      "output_tokens": 217,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 4000,
+        "used_tokens": 3935,
+        "included_tickets": 7,
+        "dropped_tickets": 26,
+        "included": [
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027"
+        ],
+        "dropped": [
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline_4k",
+      "ticket_id": "T-035",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 8,
+            "dropped_tickets": 26
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 4100,
+          "output_tokens": 22,
+          "duration_ms": 1.21,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-07",
+              "priority": "high"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 4151,
+          "output_tokens": 127,
+          "duration_ms": 1.78,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-OOS-REFUND-COUPON",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261207-1033 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+              "cited_ticket": "T-032",
+              "match_score": 0.2011
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 598,
+          "output_tokens": 25,
+          "duration_ms": 0.24,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-OOS-REFUND-COUPON from T-032"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261207-1033 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+      "resolution_code": "PAY-OOS-REFUND-COUPON",
+      "correct": false,
+      "autonomous_correct": false,
+      "outcome": "failed",
+      "wall_ms": 5.35,
+      "retrieval_ms": 0.0,
+      "input_tokens": 8849,
+      "output_tokens": 174,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 4000,
+        "used_tokens": 3948,
+        "included_tickets": 8,
+        "dropped_tickets": 26,
+        "included": [
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-028",
+          "T-027",
+          "T-026"
+        ],
+        "dropped": [
+          "T-029",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline_4k",
+      "ticket_id": "T-036",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 8,
+            "dropped_tickets": 27
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 4053,
+          "output_tokens": 23,
+          "duration_ms": 1.18,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-08",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 4105,
+          "output_tokens": 127,
+          "duration_ms": 1.69,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-OOS-REFUND-COUPON",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261209-1070 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+              "cited_ticket": "T-032",
+              "match_score": 0.1896
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 592,
+          "output_tokens": 25,
+          "duration_ms": 0.23,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-OOS-REFUND-COUPON from T-032"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261209-1070 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+      "resolution_code": "PAY-OOS-REFUND-COUPON",
+      "correct": false,
+      "autonomous_correct": false,
+      "outcome": "failed",
+      "wall_ms": 5.24,
+      "retrieval_ms": 0.0,
+      "input_tokens": 8750,
+      "output_tokens": 175,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 4000,
+        "used_tokens": 3907,
+        "included_tickets": 8,
+        "dropped_tickets": 27,
+        "included": [
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-028",
+          "T-027",
+          "T-026"
+        ],
+        "dropped": [
+          "T-030",
+          "T-029",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline_4k",
+      "ticket_id": "T-037",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 8,
+            "dropped_tickets": 28
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 4046,
+          "output_tokens": 23,
+          "duration_ms": 1.47,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-09",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 4098,
+          "output_tokens": 152,
+          "duration_ms": 1.65,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-DUP-VOID-3TO5D",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 확인 결과 주문번호 20261208-1044 건이 중복 결제되어 중복 금액은 자동으로 취소 처리했습니다. 카드사 취소 반영에는 3~5영업일이 걸립니다. 5영업일이 지나도 입금되지 않으면 거래번호를 알려 주세요. 결제 담당팀에 바로 확인을 요청하겠습니다.",
+              "cited_ticket": "T-035",
+              "match_score": 0.3924
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 643,
+          "output_tokens": 24,
+          "duration_ms": 0.25,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-DUP-VOID-3TO5D from T-035"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 확인 결과 주문번호 20261208-1044 건이 중복 결제되어 중복 금액은 자동으로 취소 처리했습니다. 카드사 취소 반영에는 3~5영업일이 걸립니다. 5영업일이 지나도 입금되지 않으면 거래번호를 알려 주세요. 결제 담당팀에 바로 확인을 요청하겠습니다.",
+      "resolution_code": "PAY-DUP-VOID-3TO5D",
+      "correct": false,
+      "autonomous_correct": false,
+      "outcome": "failed",
+      "wall_ms": 5.61,
+      "retrieval_ms": 0.0,
+      "input_tokens": 8787,
+      "output_tokens": 199,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 4000,
+        "used_tokens": 3902,
+        "included_tickets": 8,
+        "dropped_tickets": 28,
+        "included": [
+          "T-036",
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032",
+          "T-028",
+          "T-027",
+          "T-026"
+        ],
+        "dropped": [
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline_4k",
+      "ticket_id": "T-038",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 6,
+            "dropped_tickets": 31
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 4113,
+          "output_tokens": 23,
+          "duration_ms": 1.2,
+          "detail": {
+            "output": {
+              "category": "shipping",
+              "root_cause": "RC-10",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 4165,
+          "output_tokens": 127,
+          "duration_ms": 1.67,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-OOS-REFUND-COUPON",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261211-1091 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+              "cited_ticket": "T-032",
+              "match_score": 0.2894
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 534,
+          "output_tokens": 25,
+          "duration_ms": 0.23,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-OOS-REFUND-COUPON from T-032"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261211-1091 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+      "resolution_code": "PAY-OOS-REFUND-COUPON",
+      "correct": false,
+      "autonomous_correct": false,
+      "outcome": "failed",
+      "wall_ms": 5.37,
+      "retrieval_ms": 0.0,
+      "input_tokens": 8812,
+      "output_tokens": 175,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 4000,
+        "used_tokens": 3951,
+        "included_tickets": 6,
+        "dropped_tickets": 31,
+        "included": [
+          "T-037",
+          "T-036",
+          "T-035",
+          "T-034",
+          "T-033",
+          "T-032"
+        ],
+        "dropped": [
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline_4k",
+      "ticket_id": "T-039",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 6,
+            "dropped_tickets": 32
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 4089,
+          "output_tokens": 23,
+          "duration_ms": 1.21,
+          "detail": {
+            "output": {
+              "category": "account",
+              "root_cause": "RC-11",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 4141,
+          "output_tokens": 135,
+          "duration_ms": 1.74,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 세금계산서 발급을 도와드리겠습니다. 사업자등록번호, 상호(회사명), 대표자명, 받으실 이메일을 보내 주세요. 세금계산서는 다음 달 10일까지 발급됩니다. 주문번호 20261201-0915 건은 확인되었습니다.",
+              "cited_ticket": "T-037",
+              "match_score": 0.1602
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 610,
+          "output_tokens": 25,
+          "duration_ms": 0.25,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-TAXINVOICE-BY-10TH from T-037"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 세금계산서 발급을 도와드리겠습니다. 사업자등록번호, 상호(회사명), 대표자명, 받으실 이메일을 보내 주세요. 세금계산서는 다음 달 10일까지 발급됩니다. 주문번호 20261201-0915 건은 확인되었습니다.",
+      "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+      "correct": false,
+      "autonomous_correct": false,
+      "outcome": "failed",
+      "wall_ms": 5.57,
+      "retrieval_ms": 0.0,
+      "input_tokens": 8840,
+      "output_tokens": 183,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 4000,
+        "used_tokens": 3936,
+        "included_tickets": 6,
+        "dropped_tickets": 32,
+        "included": [
+          "T-038",
+          "T-037",
+          "T-036",
+          "T-035",
+          "T-034",
+          "T-032"
+        ],
+        "dropped": [
+          "T-033",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "baseline_4k",
+      "ticket_id": "T-040",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "local_archive_scan",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "included_tickets": 6,
+            "dropped_tickets": 33
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 4092,
+          "output_tokens": 24,
+          "duration_ms": 1.2,
+          "detail": {
+            "output": {
+              "category": "subscription",
+              "root_cause": "RC-12",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 4145,
+          "output_tokens": 136,
+          "duration_ms": 1.75,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 세금계산서 발급을 도와드리겠습니다. 사업자등록번호, 상호(회사명), 대표자명, 받으실 이메일을 보내 주세요. 세금계산서는 다음 달 10일까지 발급됩니다. 주문번호 SUB-2026-1012 건은 확인되었습니다.",
+              "cited_ticket": "T-037",
+              "match_score": 0.3695
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 606,
+          "output_tokens": 25,
+          "duration_ms": 0.24,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-TAXINVOICE-BY-10TH from T-037"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 세금계산서 발급을 도와드리겠습니다. 사업자등록번호, 상호(회사명), 대표자명, 받으실 이메일을 보내 주세요. 세금계산서는 다음 달 10일까지 발급됩니다. 주문번호 SUB-2026-1012 건은 확인되었습니다.",
+      "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+      "correct": false,
+      "autonomous_correct": false,
+      "outcome": "failed",
+      "wall_ms": 5.49,
+      "retrieval_ms": 0.0,
+      "input_tokens": 8843,
+      "output_tokens": 185,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "budget_tokens": 4000,
+        "used_tokens": 3944,
+        "included_tickets": 6,
+        "dropped_tickets": 33,
+        "included": [
+          "T-039",
+          "T-038",
+          "T-037",
+          "T-036",
+          "T-035",
+          "T-034"
+        ],
+        "dropped": [
+          "T-033",
+          "T-032",
+          "T-031",
+          "T-030",
+          "T-029",
+          "T-028",
+          "T-027",
+          "T-026",
+          "T-025",
+          "T-024",
+          "T-023",
+          "T-022",
+          "T-021",
+          "T-020",
+          "T-019",
+          "T-018",
+          "T-017",
+          "T-016",
+          "T-015",
+          "T-014",
+          "T-013",
+          "T-012",
+          "T-011",
+          "T-010",
+          "T-009",
+          "T-008",
+          "T-007",
+          "T-006",
+          "T-005",
+          "T-004",
+          "T-003",
+          "T-002",
+          "T-001"
+        ]
+      }
+    },
+    {
+      "arm": "first_time",
+      "ticket_id": "T-001",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 179,
+          "output_tokens": 23,
+          "duration_ms": 0.18,
+          "detail": {
+            "output": {
+              "category": "shipping",
+              "root_cause": "RC-01",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1324.11,
+          "detail": {
+            "match_quality": "low",
+            "knowledge_base_hits": 0
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 231,
+          "output_tokens": 92,
+          "duration_ms": 0.31,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 279,
+          "output_tokens": 28,
+          "duration_ms": 0.2,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "human_support_lead",
+          "kind": "human",
+          "name": "escalation_review",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "resolution_code": "SHIP-STALL-RESHIP",
+            "approved": true,
+            "filed_as": "resolution_T-001_RC-01.md"
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261102-0147 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+      "resolution_code": "SHIP-STALL-RESHIP",
+      "correct": true,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 1325.0,
+      "retrieval_ms": 1324.11,
+      "input_tokens": 689,
+      "output_tokens": 143,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 1,
+      "retrieval": {
+        "match_quality": "low",
+        "knowledge_base_hits": 0,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": null,
+        "token_savings": 23000,
+        "query": "주문한 지 열흘 됐는데 아직도 '배송 준비 중'이에요 11월 2일에 주문한 니트(주문번호 20261102-0147)가 아직도 배송 준비 중이라고 떠요. 송장은 있는데 5일째 움직임이 없어요. 언제 받을 수 있나요? [shipping]",
+        "day0_datapack": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd"
+      }
+    },
+    {
+      "arm": "first_time",
+      "ticket_id": "T-002",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 166,
+          "output_tokens": 23,
+          "duration_ms": 0.21,
+          "detail": {
+            "output": {
+              "category": "refund",
+              "root_cause": "RC-02",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1225.85,
+          "detail": {
+            "match_quality": "mid",
+            "knowledge_base_hits": 1
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 374,
+          "output_tokens": 92,
+          "duration_ms": 0.38,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 266,
+          "output_tokens": 28,
+          "duration_ms": 0.16,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "human_support_lead",
+          "kind": "human",
+          "name": "escalation_review",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "resolution_code": "RET-SHIPPING-FEE-DEDUCT",
+            "approved": true,
+            "filed_as": "resolution_T-002_RC-02.md"
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 단순 변심으로 인한 반품은 처음 배송에 사용된 배송비 3,000원을 환불 금액에서 차감합니다. 주문번호 20261102-0210 건은 상품가 24,000원에서 배송비 3,000원을 차감한 금액으로 환불 처리되었습니다. 상품 불량이나 오배송이었다면 배송비를 포함해 전액 환불해 드립니다. 이용해 주셔서 감사합니다.",
+      "resolution_code": "RET-SHIPPING-FEE-DEDUCT",
+      "correct": true,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 1226.91,
+      "retrieval_ms": 1225.85,
+      "input_tokens": 806,
+      "output_tokens": 143,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 1,
+      "retrieval": {
+        "match_quality": "mid",
+        "knowledge_base_hits": 1,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.4702,
+        "token_savings": 1000,
+        "query": "환불받았는데 3,000원이 덜 들어왔어요 주문번호 20261102-0210 립밤을 단순 변심으로 반품했는데, 결제한 금액에서 3,000원이 빠진 금액만 입금됐어요. 왜 그런가요? [refund]",
+        "day0_datapack": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd"
+      }
+    },
+    {
+      "arm": "first_time",
+      "ticket_id": "T-003",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 170,
+          "output_tokens": 23,
+          "duration_ms": 0.2,
+          "detail": {
+            "output": {
+              "category": "account",
+              "root_cause": "RC-03",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1381.89,
+          "detail": {
+            "match_quality": "low",
+            "knowledge_base_hits": 0
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 222,
+          "output_tokens": 92,
+          "duration_ms": 0.36,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 271,
+          "output_tokens": 28,
+          "duration_ms": 0.17,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "human_support_lead",
+          "kind": "human",
+          "name": "escalation_review",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "resolution_code": "ACC-EMAIL-VERIFY-RESEND",
+            "approved": true,
+            "filed_as": "resolution_T-003_RC-03.md"
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 인증 메일은 발송 후 30분 동안만 유효합니다. 먼저 스팸함을 확인해 주시고, [인증 메일 다시 보내기] 버튼으로 새 링크를 받아 주세요. 그래도 10분 안에 오지 않으면 주문번호를 알려 주시면 수동으로 이메일 변경을 처리해 드리겠습니다.",
+      "resolution_code": "ACC-EMAIL-VERIFY-RESEND",
+      "correct": true,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 1382.9,
+      "retrieval_ms": 1381.89,
+      "input_tokens": 663,
+      "output_tokens": 143,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 1,
+      "retrieval": {
+        "match_quality": "low",
+        "knowledge_base_hits": 0,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": null,
+        "token_savings": 23000,
+        "query": "이메일 변경했는데 인증 메일이 안 와요 마이페이지에서 이메일을 새 주소로 바꿨는데 인증 메일이 안 옵니다. 스팸함에도 없어요. 주문은 계속 봐야 하는데 방법이 있을까요? [account]",
+        "day0_datapack": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd"
+      }
+    },
+    {
+      "arm": "first_time",
+      "ticket_id": "T-004",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 155,
+          "output_tokens": 23,
+          "duration_ms": 0.21,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-04",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1427.58,
+          "detail": {
+            "match_quality": "low",
+            "knowledge_base_hits": 0
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 207,
+          "output_tokens": 92,
+          "duration_ms": 0.37,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 255,
+          "output_tokens": 28,
+          "duration_ms": 0.17,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "human_support_lead",
+          "kind": "human",
+          "name": "escalation_review",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "resolution_code": "PAY-OOS-REFUND-COUPON",
+            "approved": true,
+            "filed_as": "resolution_T-004_RC-04.md"
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261103-0305 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+      "resolution_code": "PAY-OOS-REFUND-COUPON",
+      "correct": true,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 1428.62,
+      "retrieval_ms": 1427.58,
+      "input_tokens": 617,
+      "output_tokens": 143,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 1,
+      "retrieval": {
+        "match_quality": "low",
+        "knowledge_base_hits": 0,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": null,
+        "token_savings": 23000,
+        "query": "품절 상품이 결제됐어요 결제까지 마쳤는데 다음 날 보니 품절이라고 문자가 왔어요. 주문번호 20261103-0305입니다. 돈은 언제 돌려받나요? [payment]",
+        "day0_datapack": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd"
+      }
+    },
+    {
+      "arm": "first_time",
+      "ticket_id": "T-005",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 162,
+          "output_tokens": 22,
+          "duration_ms": 0.23,
+          "detail": {
+            "output": {
+              "category": "refund",
+              "root_cause": "RC-05",
+              "priority": "high"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1432.05,
+          "detail": {
+            "match_quality": "low",
+            "knowledge_base_hits": 0
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 213,
+          "output_tokens": 92,
+          "duration_ms": 0.3,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 263,
+          "output_tokens": 28,
+          "duration_ms": 0.15,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "human_support_lead",
+          "kind": "human",
+          "name": "escalation_review",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "resolution_code": "RET-DAMAGED-RESHIP",
+            "approved": true,
+            "filed_as": "resolution_T-005_RC-05.md"
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 배송 중 파손으로 불편을 드려 죄송합니다. 처리를 위해 세 가지 사진을 보내 주세요: ① 겉 박스, ② 안쪽 포장재, ③ 파손된 상품. 사진 확인 후 재발송 또는 전액 환불 중 원하시는 방법으로 도와드리며, 재발송은 24시간 이내에 보내 드립니다. 택배사 보상 처리는 저희가 진행합니다.",
+      "resolution_code": "RET-DAMAGED-RESHIP",
+      "correct": true,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 1433.06,
+      "retrieval_ms": 1432.05,
+      "input_tokens": 638,
+      "output_tokens": 142,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 1,
+      "retrieval": {
+        "match_quality": "low",
+        "knowledge_base_hits": 0,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": null,
+        "token_savings": 23000,
+        "query": "배송된 그릇이 깨져서 왔어요 오늘 받은 머그컵 두 개 중 하나가 깨져서 왔습니다. 박스가 찌그러져 있었어요. 사진을 찍어 두긴 했는데 어떻게 해야 하나요? [refund]",
+        "day0_datapack": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd"
+      }
+    },
+    {
+      "arm": "first_time",
+      "ticket_id": "T-006",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 151,
+          "output_tokens": 23,
+          "duration_ms": 0.23,
+          "detail": {
+            "output": {
+              "category": "product",
+              "root_cause": "RC-06",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1305.3,
+          "detail": {
+            "match_quality": "low",
+            "knowledge_base_hits": 0
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 203,
+          "output_tokens": 92,
+          "duration_ms": 0.35,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 251,
+          "output_tokens": 28,
+          "duration_ms": 0.17,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "human_support_lead",
+          "kind": "human",
+          "name": "escalation_review",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "resolution_code": "PRD-SIZE-EXCHANGE-FREE",
+            "approved": true,
+            "filed_as": "resolution_T-006_RC-06.md"
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261104-0411의 첫 번째 사이즈 교환은 무료입니다. 수거 신청을 도와드리고 원하시는 S 사이즈로 보내 드리겠습니다. 상품은 미착용 상태여야 하며, 배송받은 날부터 7일 안에 요청해 주셔야 합니다. 두 번째 교환부터는 3,000원이 발생합니다.",
+      "resolution_code": "PRD-SIZE-EXCHANGE-FREE",
+      "correct": true,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 1306.31,
+      "retrieval_ms": 1305.3,
+      "input_tokens": 605,
+      "output_tokens": 143,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 1,
+      "retrieval": {
+        "match_quality": "low",
+        "knowledge_base_hits": 0,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": null,
+        "token_savings": 23000,
+        "query": "사이즈가 커서 교환하고 싶어요 어제 받은 코트가 너무 커요. S로 교환하고 싶은데 비용이 드나요? 주문번호 20261104-0411입니다. [product]",
+        "day0_datapack": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd"
+      }
+    },
+    {
+      "arm": "first_time",
+      "ticket_id": "T-007",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 154,
+          "output_tokens": 23,
+          "duration_ms": 0.21,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-07",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1383.07,
+          "detail": {
+            "match_quality": "low",
+            "knowledge_base_hits": 0
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 206,
+          "output_tokens": 92,
+          "duration_ms": 0.29,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 254,
+          "output_tokens": 28,
+          "duration_ms": 0.16,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "human_support_lead",
+          "kind": "human",
+          "name": "escalation_review",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "resolution_code": "PAY-DUP-VOID-3TO5D",
+            "approved": true,
+            "filed_as": "resolution_T-007_RC-07.md"
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 확인 결과 주문번호 20261104-0455 건이 중복 결제되어 중복 금액은 자동으로 취소 처리했습니다. 카드사 취소 반영에는 3~5영업일이 걸립니다. 5영업일이 지나도 입금되지 않으면 거래번호를 알려 주세요. 결제 담당팀에 바로 확인을 요청하겠습니다.",
+      "resolution_code": "PAY-DUP-VOID-3TO5D",
+      "correct": true,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 1384.0,
+      "retrieval_ms": 1383.07,
+      "input_tokens": 614,
+      "output_tokens": 143,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 1,
+      "retrieval": {
+        "match_quality": "low",
+        "knowledge_base_hits": 0,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": null,
+        "token_savings": 23000,
+        "query": "같은 주문이 두 번 결제됐어요 카드 명세서를 보니 같은 날 같은 금액이 두 번 찍혔어요. 주문번호 20261104-0455입니다. 한 번만 주문했어요. [payment]",
+        "day0_datapack": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd"
+      }
+    },
+    {
+      "arm": "first_time",
+      "ticket_id": "T-008",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 152,
+          "output_tokens": 23,
+          "duration_ms": 0.2,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-08",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 981.1,
+          "detail": {
+            "match_quality": "low",
+            "knowledge_base_hits": 0
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 204,
+          "output_tokens": 92,
+          "duration_ms": 0.29,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 253,
+          "output_tokens": 28,
+          "duration_ms": 0.16,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "human_support_lead",
+          "kind": "human",
+          "name": "escalation_review",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "resolution_code": "PAY-COUPON-MINORDER-ONEONLY",
+            "approved": true,
+            "filed_as": "resolution_T-008_RC-08.md"
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 쿠폰마다 최소 주문 금액이 정해져 있습니다. 주문 금액 18,000원이 해당 쿠폰의 최소 금액에 미치지 않으면 적용되지 않습니다. 또한 쿠폰은 주문당 한 장만 사용할 수 있고, 멤버십 할인과는 함께 쓸 수 없습니다. 주문 금액을 확인해 주시면 적용 가능한 쿠폰을 안내해 드리겠습니다.",
+      "resolution_code": "PAY-COUPON-MINORDER-ONEONLY",
+      "correct": true,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 982.01,
+      "retrieval_ms": 981.1,
+      "input_tokens": 609,
+      "output_tokens": 143,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 1,
+      "retrieval": {
+        "match_quality": "low",
+        "knowledge_base_hits": 0,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": null,
+        "token_savings": 23000,
+        "query": "쿠폰이 적용이 안 돼요 회원가입 쿠폰이 있다고 해서 썼는데 결제창에서 계속 '사용 불가'라고 떠요. 주문 금액은 18,000원입니다. [payment]",
+        "day0_datapack": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd"
+      }
+    },
+    {
+      "arm": "first_time",
+      "ticket_id": "T-009",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 153,
+          "output_tokens": 23,
+          "duration_ms": 0.21,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-09",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1229.39,
+          "detail": {
+            "match_quality": "low",
+            "knowledge_base_hits": 0
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 205,
+          "output_tokens": 92,
+          "duration_ms": 0.37,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 253,
+          "output_tokens": 28,
+          "duration_ms": 0.17,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "human_support_lead",
+          "kind": "human",
+          "name": "escalation_review",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+            "approved": true,
+            "filed_as": "resolution_T-009_RC-09.md"
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 세금계산서 발급을 도와드리겠습니다. 사업자등록번호, 상호(회사명), 대표자명, 받으실 이메일을 보내 주세요. 세금계산서는 다음 달 10일까지 발급됩니다. 주문번호 20261105-0502 건은 확인되었습니다.",
+      "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+      "correct": true,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 1230.42,
+      "retrieval_ms": 1229.39,
+      "input_tokens": 611,
+      "output_tokens": 143,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 1,
+      "retrieval": {
+        "match_quality": "low",
+        "knowledge_base_hits": 0,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": null,
+        "token_savings": 23000,
+        "query": "세금계산서 발급 요청드립니다 법인 구매분 세금계산서를 받고 싶습니다. 주문번호 20261105-0502, 사업자번호는 123-45-67890입니다. [payment]",
+        "day0_datapack": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd"
+      }
+    },
+    {
+      "arm": "first_time",
+      "ticket_id": "T-010",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 159,
+          "output_tokens": 23,
+          "duration_ms": 0.23,
+          "detail": {
+            "output": {
+              "category": "shipping",
+              "root_cause": "RC-10",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1255.75,
+          "detail": {
+            "match_quality": "low",
+            "knowledge_base_hits": 0
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 211,
+          "output_tokens": 92,
+          "duration_ms": 0.29,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 259,
+          "output_tokens": 28,
+          "duration_ms": 0.16,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "human_support_lead",
+          "kind": "human",
+          "name": "escalation_review",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "resolution_code": "SHIP-ADDR-AFTER-TRACKING",
+            "approved": true,
+            "filed_as": "resolution_T-010_RC-10.md"
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261105-0531은 이미 송장이 발급되어 '배송 중' 상태라 저희 쪽에서 주소를 바꿀 수 없습니다. 운송장 번호와 함께 CJ대한통운 고객센터로 직접 주소 변경을 요청해 주세요. 만약 반송 처리되면 재배송 비용 3,000원이 발생합니다.",
+      "resolution_code": "SHIP-ADDR-AFTER-TRACKING",
+      "correct": true,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 1256.74,
+      "retrieval_ms": 1255.75,
+      "input_tokens": 629,
+      "output_tokens": 143,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 1,
+      "retrieval": {
+        "match_quality": "low",
+        "knowledge_base_hits": 0,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": null,
+        "token_savings": 23000,
+        "query": "배송지 주소를 바꾸고 싶어요 어제 주문했는데 오늘 송장이 떴어요. 아파트 동호수를 잘못 적었는데 바꿀 수 있을까요? 주문번호 20261105-0531입니다. [shipping]",
+        "day0_datapack": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd"
+      }
+    },
+    {
+      "arm": "first_time",
+      "ticket_id": "T-011",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 156,
+          "output_tokens": 23,
+          "duration_ms": 0.21,
+          "detail": {
+            "output": {
+              "category": "account",
+              "root_cause": "RC-11",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1209.62,
+          "detail": {
+            "match_quality": "mid",
+            "knowledge_base_hits": 1
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 316,
+          "output_tokens": 92,
+          "duration_ms": 0.33,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 257,
+          "output_tokens": 28,
+          "duration_ms": 0.16,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "human_support_lead",
+          "kind": "human",
+          "name": "escalation_review",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "resolution_code": "MEM-REVIEW-POINTS-MANUAL",
+            "approved": true,
+            "filed_as": "resolution_T-011_RC-11.md"
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 후기 포인트는 구매확정 후 7일 안에 지급됩니다. 주문번호 20261101-0122 건은 7일이 지났음에도 포인트가 지급되지 않아, 후기를 확인한 뒤 500포인트를 수동으로 지급해 드리겠습니다. 불편을 드려 죄송합니다.",
+      "resolution_code": "MEM-REVIEW-POINTS-MANUAL",
+      "correct": true,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 1210.6,
+      "retrieval_ms": 1209.62,
+      "input_tokens": 729,
+      "output_tokens": 143,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 1,
+      "retrieval": {
+        "match_quality": "mid",
+        "knowledge_base_hits": 1,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.4758,
+        "token_savings": 1000,
+        "query": "후기 쓰라고 해서 썼는데 포인트가 없어요 지난주에 구매확정하고 후기도 남겼는데 포인트 500점이 안 들어와요. 주문번호 20261101-0122입니다. [account]",
+        "day0_datapack": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd"
+      }
+    },
+    {
+      "arm": "first_time",
+      "ticket_id": "T-012",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 157,
+          "output_tokens": 24,
+          "duration_ms": 0.2,
+          "detail": {
+            "output": {
+              "category": "subscription",
+              "root_cause": "RC-12",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1251.62,
+          "detail": {
+            "match_quality": "low",
+            "knowledge_base_hits": 0
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 210,
+          "output_tokens": 92,
+          "duration_ms": 0.29,
+          "detail": {
+            "output": {
+              "resolution_code": null,
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 문의하신 내용을 확인했습니다. 정확한 안내를 위해 주문번호와 상세 내용을 확인한 뒤 담당자가 다시 안내드리겠습니다.",
+              "cited_ticket": null,
+              "match_score": 0.0
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 257,
+          "output_tokens": 28,
+          "duration_ms": 0.16,
+          "detail": {
+            "output": {
+              "verdict": "ESCALATE",
+              "reason": "no approved resolution card matched; policy reference only"
+            }
+          }
+        },
+        {
+          "agent": "human_support_lead",
+          "kind": "human",
+          "name": "escalation_review",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 0.0,
+          "detail": {
+            "resolution_code": "MEM-SUBSCRIPTION-CANCEL-DEADLINE",
+            "approved": true,
+            "filed_as": "resolution_T-012_RC-12.md"
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 미도리 케어 정기구독은 다음 결제일 3일 전까지 해지하시면 무료로 취소됩니다. 다음 결제일이 11월 20일이면 그 3일 전까지 해지해 주세요. 결제일 이후 해지는 소급 적용되지 않으니 미리 신청해 주시기 바랍니다.",
+      "resolution_code": "MEM-SUBSCRIPTION-CANCEL-DEADLINE",
+      "correct": true,
+      "autonomous_correct": false,
+      "outcome": "escalated",
+      "wall_ms": 1252.52,
+      "retrieval_ms": 1251.62,
+      "input_tokens": 624,
+      "output_tokens": 144,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 1,
+      "retrieval": {
+        "match_quality": "low",
+        "knowledge_base_hits": 0,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": null,
+        "token_savings": 23000,
+        "query": "정기배송 해지하고 싶어요 미도리 케어 정기구독을 다음 달부터 그만하고 싶어요. 다음 결제일이 11월 20일이면 언제까지 해지해야 하나요? [subscription]",
+        "day0_datapack": "a52b667f-8a0c-40ef-8dc5-8b9dc94119dd"
+      }
+    },
+    {
+      "arm": "with_memory",
+      "ticket_id": "T-029",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 164,
+          "output_tokens": 23,
+          "duration_ms": 0.21,
+          "detail": {
+            "output": {
+              "category": "shipping",
+              "root_cause": "RC-01",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1624.0,
+          "detail": {
+            "match_quality": "mid",
+            "knowledge_base_hits": 7,
+            "memory_hits": 0,
+            "conversation_hits": 0,
+            "token_savings": 7000
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 1142,
+          "output_tokens": 171,
+          "duration_ms": 0.86,
+          "detail": {
+            "output": {
+              "resolution_code": "SHIP-STALL-RESHIP",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261201-0932 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+              "cited_ticket": "T-001",
+              "match_score": 0.4472
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 688,
+          "output_tokens": 23,
+          "duration_ms": 0.32,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused SHIP-STALL-RESHIP from T-001"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261201-0932 건을 확인했습니다. 송장이 등록된 뒤 3영업일 이상 배송 이동이 없어 택배사에 조사를 요청했고, 오늘 바로 같은 상품으로 재발송해 드렸습니다. 새 송장번호는 [새 송장번호]이며 추가 비용은 없습니다. 보통 2~4영업일 안에 받아보실 수 있습니다. 불편을 드려 죄송합니다.",
+      "resolution_code": "SHIP-STALL-RESHIP",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 1625.73,
+      "retrieval_ms": 1624.0,
+      "input_tokens": 1994,
+      "output_tokens": 217,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "match_quality": "mid",
+        "knowledge_base_hits": 7,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.3015,
+        "token_savings": 7000,
+        "query": "택배가 5일째 '집하' 상태예요 12월 1일에 산 가방(주문번호 20261201-0932)인데요, 송장번호는 나왔는데 5일째 집하에서 안 넘어가요. 그냥 기다리면 되나요? [shipping]",
+        "cached": false
+      }
+    },
+    {
+      "arm": "with_memory",
+      "ticket_id": "T-030",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 154,
+          "output_tokens": 23,
+          "duration_ms": 0.2,
+          "detail": {
+            "output": {
+              "category": "refund",
+              "root_cause": "RC-02",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1462.29,
+          "detail": {
+            "match_quality": "mid",
+            "knowledge_base_hits": 10,
+            "memory_hits": 0,
+            "conversation_hits": 0,
+            "token_savings": 10000
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 1128,
+          "output_tokens": 173,
+          "duration_ms": 0.8,
+          "detail": {
+            "output": {
+              "resolution_code": "RET-SHIPPING-FEE-DEDUCT",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 단순 변심으로 인한 반품은 처음 배송에 사용된 배송비 3,000원을 환불 금액에서 차감합니다. 주문번호 20261202-0955 건은 상품가 32,000원에서 배송비 3,000원을 차감한 금액으로 환불 처리되었습니다. 상품 불량이나 오배송이었다면 배송비를 포함해 전액 환불해 드립니다. 이용해 주셔서 감사합니다.",
+              "cited_ticket": "T-002",
+              "match_score": 0.6815
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 664,
+          "output_tokens": 25,
+          "duration_ms": 0.26,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused RET-SHIPPING-FEE-DEDUCT from T-002"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 단순 변심으로 인한 반품은 처음 배송에 사용된 배송비 3,000원을 환불 금액에서 차감합니다. 주문번호 20261202-0955 건은 상품가 32,000원에서 배송비 3,000원을 차감한 금액으로 환불 처리되었습니다. 상품 불량이나 오배송이었다면 배송비를 포함해 전액 환불해 드립니다. 이용해 주셔서 감사합니다.",
+      "resolution_code": "RET-SHIPPING-FEE-DEDUCT",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 1463.93,
+      "retrieval_ms": 1462.29,
+      "input_tokens": 1946,
+      "output_tokens": 221,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "match_quality": "mid",
+        "knowledge_base_hits": 10,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.2747,
+        "token_savings": 10000,
+        "query": "반품 환불금에서 3천원이 빠졌어요 주문번호 20261202-0955, 향초를 단순 변심으로 반품했는데 환불금이 3,000원 적게 들어왔어요. 왜죠? [refund]",
+        "cached": false
+      }
+    },
+    {
+      "arm": "with_memory",
+      "ticket_id": "T-031",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 149,
+          "output_tokens": 23,
+          "duration_ms": 0.19,
+          "detail": {
+            "output": {
+              "category": "account",
+              "root_cause": "RC-03",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1519.94,
+          "detail": {
+            "match_quality": "high",
+            "knowledge_base_hits": 3,
+            "memory_hits": 0,
+            "conversation_hits": 0,
+            "token_savings": 3000
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 1095,
+          "output_tokens": 149,
+          "duration_ms": 0.78,
+          "detail": {
+            "output": {
+              "resolution_code": "ACC-EMAIL-VERIFY-RESEND",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 인증 메일은 발송 후 30분 동안만 유효합니다. 먼저 스팸함을 확인해 주시고, [인증 메일 다시 보내기] 버튼으로 새 링크를 받아 주세요. 그래도 10분 안에 오지 않으면 주문번호를 알려 주시면 수동으로 이메일 변경을 처리해 드리겠습니다.",
+              "cited_ticket": "T-003",
+              "match_score": 0.9373
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 619,
+          "output_tokens": 26,
+          "duration_ms": 0.24,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused ACC-EMAIL-VERIFY-RESEND from T-003"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 인증 메일은 발송 후 30분 동안만 유효합니다. 먼저 스팸함을 확인해 주시고, [인증 메일 다시 보내기] 버튼으로 새 링크를 받아 주세요. 그래도 10분 안에 오지 않으면 주문번호를 알려 주시면 수동으로 이메일 변경을 처리해 드리겠습니다.",
+      "resolution_code": "ACC-EMAIL-VERIFY-RESEND",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 1521.48,
+      "retrieval_ms": 1519.94,
+      "input_tokens": 1863,
+      "output_tokens": 198,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "match_quality": "high",
+        "knowledge_base_hits": 3,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.2246,
+        "token_savings": 3000,
+        "query": "새 이메일로 인증 메일이 안 와요 이메일 주소를 바꿨는데 새 주소로 인증 메일이 안 옵니다. 스팸함도 확인했는데 없어요. [account]",
+        "cached": false
+      }
+    },
+    {
+      "arm": "with_memory",
+      "ticket_id": "T-032",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 149,
+          "output_tokens": 23,
+          "duration_ms": 0.2,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-04",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1911.22,
+          "detail": {
+            "match_quality": "mid",
+            "knowledge_base_hits": 10,
+            "memory_hits": 0,
+            "conversation_hits": 0,
+            "token_savings": 10000
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 1123,
+          "output_tokens": 127,
+          "duration_ms": 0.85,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-OOS-REFUND-COUPON",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261203-0981 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+              "cited_ticket": "T-004",
+              "match_score": 0.44
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 542,
+          "output_tokens": 25,
+          "duration_ms": 0.25,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-OOS-REFUND-COUPON from T-004"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 품절로 결제가 완료된 주문번호 20261203-0981 건은 24시간 이내 전액 환불해 드립니다. 추가로 10% 할인 쿠폰 MIDORI10을 보내 드리며, 30일 동안 사용하실 수 있습니다. 기다리시게 해 죄송합니다.",
+      "resolution_code": "PAY-OOS-REFUND-COUPON",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 1912.93,
+      "retrieval_ms": 1911.22,
+      "input_tokens": 1814,
+      "output_tokens": 175,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "match_quality": "mid",
+        "knowledge_base_hits": 10,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.2767,
+        "token_savings": 10000,
+        "query": "주문했는데 품절이라 문자가 왔어요 어제 결제한 주문(20261203-0981)이 오늘 품절이라고 문자가 왔어요. 환불은 언제 되나요? [payment]",
+        "cached": false
+      }
+    },
+    {
+      "arm": "with_memory",
+      "ticket_id": "T-033",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 162,
+          "output_tokens": 22,
+          "duration_ms": 0.21,
+          "detail": {
+            "output": {
+              "category": "refund",
+              "root_cause": "RC-05",
+              "priority": "high"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1443.19,
+          "detail": {
+            "match_quality": "high",
+            "knowledge_base_hits": 8,
+            "memory_hits": 0,
+            "conversation_hits": 0,
+            "token_savings": 8000
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 1179,
+          "output_tokens": 162,
+          "duration_ms": 0.81,
+          "detail": {
+            "output": {
+              "resolution_code": "RET-DAMAGED-RESHIP",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 배송 중 파손으로 불편을 드려 죄송합니다. 처리를 위해 세 가지 사진을 보내 주세요: ① 겉 박스, ② 안쪽 포장재, ③ 파손된 상품. 사진 확인 후 재발송 또는 전액 환불 중 원하시는 방법으로 도와드리며, 재발송은 24시간 이내에 보내 드립니다. 택배사 보상 처리는 저희가 진행합니다.",
+              "cited_ticket": "T-005",
+              "match_score": 0.6426
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 634,
+          "output_tokens": 23,
+          "duration_ms": 0.25,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused RET-DAMAGED-RESHIP from T-005"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 배송 중 파손으로 불편을 드려 죄송합니다. 처리를 위해 세 가지 사진을 보내 주세요: ① 겉 박스, ② 안쪽 포장재, ③ 파손된 상품. 사진 확인 후 재발송 또는 전액 환불 중 원하시는 방법으로 도와드리며, 재발송은 24시간 이내에 보내 드립니다. 택배사 보상 처리는 저희가 진행합니다.",
+      "resolution_code": "RET-DAMAGED-RESHIP",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 1444.79,
+      "retrieval_ms": 1443.19,
+      "input_tokens": 1975,
+      "output_tokens": 207,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "match_quality": "high",
+        "knowledge_base_hits": 8,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.2466,
+        "token_savings": 8000,
+        "query": "택배 받았는데 안에 있던 제품이 깨져 있었어요 오늘 받은 접시가 깨져 있었어요. 박스도 찌그러져 있었고요. 사진은 찍어 뒀습니다. 어떻게 처리되나요? [refund]",
+        "cached": false
+      }
+    },
+    {
+      "arm": "with_memory",
+      "ticket_id": "T-034",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 146,
+          "output_tokens": 23,
+          "duration_ms": 0.2,
+          "detail": {
+            "output": {
+              "category": "product",
+              "root_cause": "RC-06",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1658.74,
+          "detail": {
+            "match_quality": "mid",
+            "knowledge_base_hits": 7,
+            "memory_hits": 0,
+            "conversation_hits": 0,
+            "token_savings": 7000
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 1141,
+          "output_tokens": 153,
+          "duration_ms": 0.87,
+          "detail": {
+            "output": {
+              "resolution_code": "PRD-SIZE-EXCHANGE-FREE",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261206-1022의 첫 번째 사이즈 교환은 무료입니다. 수거 신청을 도와드리고 원하시는 S 사이즈로 보내 드리겠습니다. 상품은 미착용 상태여야 하며, 배송받은 날부터 7일 안에 요청해 주셔야 합니다. 두 번째 교환부터는 3,000원이 발생합니다.",
+              "cited_ticket": "T-006",
+              "match_score": 0.8155
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 586,
+          "output_tokens": 24,
+          "duration_ms": 0.27,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PRD-SIZE-EXCHANGE-FREE from T-006"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261206-1022의 첫 번째 사이즈 교환은 무료입니다. 수거 신청을 도와드리고 원하시는 S 사이즈로 보내 드리겠습니다. 상품은 미착용 상태여야 하며, 배송받은 날부터 7일 안에 요청해 주셔야 합니다. 두 번째 교환부터는 3,000원이 발생합니다.",
+      "resolution_code": "PRD-SIZE-EXCHANGE-FREE",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 1660.43,
+      "retrieval_ms": 1658.74,
+      "input_tokens": 1873,
+      "output_tokens": 200,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "match_quality": "mid",
+        "knowledge_base_hits": 7,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.3492,
+        "token_savings": 7000,
+        "query": "코트 사이즈 교환 비용 문의 받은 코트가 커서 S로 교환하고 싶습니다. 주문번호 20261206-1022인데 교환 비용이 있나요? [product]",
+        "cached": false
+      }
+    },
+    {
+      "arm": "with_memory",
+      "ticket_id": "T-035",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 149,
+          "output_tokens": 22,
+          "duration_ms": 0.24,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-07",
+              "priority": "high"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1570.94,
+          "detail": {
+            "match_quality": "mid",
+            "knowledge_base_hits": 10,
+            "memory_hits": 0,
+            "conversation_hits": 0,
+            "token_savings": 10000
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 1079,
+          "output_tokens": 152,
+          "duration_ms": 1.07,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-DUP-VOID-3TO5D",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 확인 결과 주문번호 20261207-1033 건이 중복 결제되어 중복 금액은 자동으로 취소 처리했습니다. 카드사 취소 반영에는 3~5영업일이 걸립니다. 5영업일이 지나도 입금되지 않으면 거래번호를 알려 주세요. 결제 담당팀에 바로 확인을 요청하겠습니다.",
+              "cited_ticket": "T-007",
+              "match_score": 0.8711
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 596,
+          "output_tokens": 24,
+          "duration_ms": 0.3,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-DUP-VOID-3TO5D from T-007"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 확인 결과 주문번호 20261207-1033 건이 중복 결제되어 중복 금액은 자동으로 취소 처리했습니다. 카드사 취소 반영에는 3~5영업일이 걸립니다. 5영업일이 지나도 입금되지 않으면 거래번호를 알려 주세요. 결제 담당팀에 바로 확인을 요청하겠습니다.",
+      "resolution_code": "PAY-DUP-VOID-3TO5D",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 1572.95,
+      "retrieval_ms": 1570.94,
+      "input_tokens": 1824,
+      "output_tokens": 198,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "match_quality": "mid",
+        "knowledge_base_hits": 10,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.328,
+        "token_savings": 10000,
+        "query": "결제가 두 번 빠져나갔어요 카드 앱을 보니 같은 금액이 두 번 결제됐어요. 주문번호 20261207-1033입니다. 한 번만 주문했어요. [payment]",
+        "cached": false
+      }
+    },
+    {
+      "arm": "with_memory",
+      "ticket_id": "T-036",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 143,
+          "output_tokens": 23,
+          "duration_ms": 0.23,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-08",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1458.26,
+          "detail": {
+            "match_quality": "high",
+            "knowledge_base_hits": 11,
+            "memory_hits": 0,
+            "conversation_hits": 0,
+            "token_savings": 11000
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 1008,
+          "output_tokens": 166,
+          "duration_ms": 0.86,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-COUPON-MINORDER-ONEONLY",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 쿠폰마다 최소 주문 금액이 정해져 있습니다. 주문 금액 21,000원이 해당 쿠폰의 최소 금액에 미치지 않으면 적용되지 않습니다. 또한 쿠폰은 주문당 한 장만 사용할 수 있고, 멤버십 할인과는 함께 쓸 수 없습니다. 주문 금액을 확인해 주시면 적용 가능한 쿠폰을 안내해 드리겠습니다.",
+              "cited_ticket": "T-008",
+              "match_score": 0.6819
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 618,
+          "output_tokens": 26,
+          "duration_ms": 0.26,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-COUPON-MINORDER-ONEONLY from T-008"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 쿠폰마다 최소 주문 금액이 정해져 있습니다. 주문 금액 21,000원이 해당 쿠폰의 최소 금액에 미치지 않으면 적용되지 않습니다. 또한 쿠폰은 주문당 한 장만 사용할 수 있고, 멤버십 할인과는 함께 쓸 수 없습니다. 주문 금액을 확인해 주시면 적용 가능한 쿠폰을 안내해 드리겠습니다.",
+      "resolution_code": "PAY-COUPON-MINORDER-ONEONLY",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 1460.02,
+      "retrieval_ms": 1458.26,
+      "input_tokens": 1769,
+      "output_tokens": 215,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "match_quality": "high",
+        "knowledge_base_hits": 11,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.2213,
+        "token_savings": 11000,
+        "query": "쿠폰 사용이 안 됩니다 가입 쿠폰이 있는데 결제할 때 계속 사용 불가로 뜹니다. 주문 금액은 21,000원이에요. [payment]",
+        "cached": false
+      }
+    },
+    {
+      "arm": "with_memory",
+      "ticket_id": "T-037",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 141,
+          "output_tokens": 23,
+          "duration_ms": 0.19,
+          "detail": {
+            "output": {
+              "category": "payment",
+              "root_cause": "RC-09",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1492.36,
+          "detail": {
+            "match_quality": "mid",
+            "knowledge_base_hits": 10,
+            "memory_hits": 0,
+            "conversation_hits": 0,
+            "token_savings": 10000
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 1058,
+          "output_tokens": 135,
+          "duration_ms": 0.85,
+          "detail": {
+            "output": {
+              "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 세금계산서 발급을 도와드리겠습니다. 사업자등록번호, 상호(회사명), 대표자명, 받으실 이메일을 보내 주세요. 세금계산서는 다음 달 10일까지 발급됩니다. 주문번호 20261208-1044 건은 확인되었습니다.",
+              "cited_ticket": "T-009",
+              "match_score": 0.8228
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 556,
+          "output_tokens": 25,
+          "duration_ms": 0.26,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused PAY-TAXINVOICE-BY-10TH from T-009"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 세금계산서 발급을 도와드리겠습니다. 사업자등록번호, 상호(회사명), 대표자명, 받으실 이메일을 보내 주세요. 세금계산서는 다음 달 10일까지 발급됩니다. 주문번호 20261208-1044 건은 확인되었습니다.",
+      "resolution_code": "PAY-TAXINVOICE-BY-10TH",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 1494.01,
+      "retrieval_ms": 1492.36,
+      "input_tokens": 1755,
+      "output_tokens": 183,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "match_quality": "mid",
+        "knowledge_base_hits": 10,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.3089,
+        "token_savings": 10000,
+        "query": "세금계산서 발행 문의 법인카드로 결제한 건 세금계산서를 받고 싶습니다. 주문번호 20261208-1044입니다. [payment]",
+        "cached": false
+      }
+    },
+    {
+      "arm": "with_memory",
+      "ticket_id": "T-038",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 159,
+          "output_tokens": 23,
+          "duration_ms": 0.22,
+          "detail": {
+            "output": {
+              "category": "shipping",
+              "root_cause": "RC-10",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1733.52,
+          "detail": {
+            "match_quality": "high",
+            "knowledge_base_hits": 10,
+            "memory_hits": 0,
+            "conversation_hits": 0,
+            "token_savings": 10000
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 1164,
+          "output_tokens": 147,
+          "duration_ms": 0.87,
+          "detail": {
+            "output": {
+              "resolution_code": "SHIP-ADDR-AFTER-TRACKING",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261211-1091은 이미 송장이 발급되어 '배송 중' 상태라 저희 쪽에서 주소를 바꿀 수 없습니다. 운송장 번호와 함께 CJ대한통운 고객센터로 직접 주소 변경을 요청해 주세요. 만약 반송 처리되면 재배송 비용 3,000원이 발생합니다.",
+              "cited_ticket": "T-010",
+              "match_score": 1.2155
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 602,
+          "output_tokens": 25,
+          "duration_ms": 0.27,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused SHIP-ADDR-AFTER-TRACKING from T-010"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 주문번호 20261211-1091은 이미 송장이 발급되어 '배송 중' 상태라 저희 쪽에서 주소를 바꿀 수 없습니다. 운송장 번호와 함께 CJ대한통운 고객센터로 직접 주소 변경을 요청해 주세요. 만약 반송 처리되면 재배송 비용 3,000원이 발생합니다.",
+      "resolution_code": "SHIP-ADDR-AFTER-TRACKING",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 1735.31,
+      "retrieval_ms": 1733.52,
+      "input_tokens": 1925,
+      "output_tokens": 195,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "match_quality": "high",
+        "knowledge_base_hits": 10,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.2302,
+        "token_savings": 10000,
+        "query": "주소 변경 가능할까요? 어제 주문했는데 송장이 이미 떴다고 해서요. 동호수를 잘못 적었는데 주소를 바꿀 수 있을까요? 주문번호 20261211-1091입니다. [shipping]",
+        "cached": false
+      }
+    },
+    {
+      "arm": "with_memory",
+      "ticket_id": "T-039",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 150,
+          "output_tokens": 23,
+          "duration_ms": 0.19,
+          "detail": {
+            "output": {
+              "category": "account",
+              "root_cause": "RC-11",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1515.74,
+          "detail": {
+            "match_quality": "mid",
+            "knowledge_base_hits": 10,
+            "memory_hits": 0,
+            "conversation_hits": 0,
+            "token_savings": 10000
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 1015,
+          "output_tokens": 138,
+          "duration_ms": 1.02,
+          "detail": {
+            "output": {
+              "resolution_code": "MEM-REVIEW-POINTS-MANUAL",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 후기 포인트는 구매확정 후 7일 안에 지급됩니다. 주문번호 20261201-0915 건은 7일이 지났음에도 포인트가 지급되지 않아, 후기를 확인한 뒤 500포인트를 수동으로 지급해 드리겠습니다. 불편을 드려 죄송합니다.",
+              "cited_ticket": "T-011",
+              "match_score": 0.8762
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 561,
+          "output_tokens": 26,
+          "duration_ms": 0.27,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused MEM-REVIEW-POINTS-MANUAL from T-011"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 후기 포인트는 구매확정 후 7일 안에 지급됩니다. 주문번호 20261201-0915 건은 7일이 지났음에도 포인트가 지급되지 않아, 후기를 확인한 뒤 500포인트를 수동으로 지급해 드리겠습니다. 불편을 드려 죄송합니다.",
+      "resolution_code": "MEM-REVIEW-POINTS-MANUAL",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 1517.6,
+      "retrieval_ms": 1515.74,
+      "input_tokens": 1726,
+      "output_tokens": 187,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "match_quality": "mid",
+        "knowledge_base_hits": 10,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.2622,
+        "token_savings": 10000,
+        "query": "후기 포인트가 아직 안 들어왔어요 구매확정하고 후기까지 썼는데 500포인트가 아직 안 들어와요. 주문번호 20261201-0915입니다. [account]",
+        "cached": false
+      }
+    },
+    {
+      "arm": "with_memory",
+      "ticket_id": "T-040",
+      "steps": [
+        {
+          "agent": "rnt-triage",
+          "kind": "llm",
+          "name": "triage",
+          "input_tokens": 146,
+          "output_tokens": 24,
+          "duration_ms": 0.24,
+          "detail": {
+            "output": {
+              "category": "subscription",
+              "root_cause": "RC-12",
+              "priority": "normal"
+            }
+          }
+        },
+        {
+          "agent": "rnt-triage",
+          "kind": "tool",
+          "name": "context_search",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "duration_ms": 1442.51,
+          "detail": {
+            "match_quality": "mid",
+            "knowledge_base_hits": 6,
+            "memory_hits": 0,
+            "conversation_hits": 0,
+            "token_savings": 6000
+          }
+        },
+        {
+          "agent": "rnt-specialist",
+          "kind": "llm",
+          "name": "specialist",
+          "input_tokens": 1018,
+          "output_tokens": 142,
+          "duration_ms": 0.89,
+          "detail": {
+            "output": {
+              "resolution_code": "MEM-SUBSCRIPTION-CANCEL-DEADLINE",
+              "answer": "안녕하세요, 미도리 스튜디오입니다. 미도리 케어 정기구독은 다음 결제일 3일 전까지 해지하시면 무료로 취소됩니다. 다음 결제일이 12월 20일이면 그 3일 전까지 해지해 주세요. 결제일 이후 해지는 소급 적용되지 않으니 미리 신청해 주시기 바랍니다.",
+              "cited_ticket": "T-012",
+              "match_score": 0.9643
+            }
+          }
+        },
+        {
+          "agent": "rnt-qa",
+          "kind": "llm",
+          "name": "qa",
+          "input_tokens": 567,
+          "output_tokens": 27,
+          "duration_ms": 0.28,
+          "detail": {
+            "output": {
+              "verdict": "PASS",
+              "reason": "reused MEM-SUBSCRIPTION-CANCEL-DEADLINE from T-012"
+            }
+          }
+        }
+      ],
+      "answer": "안녕하세요, 미도리 스튜디오입니다. 미도리 케어 정기구독은 다음 결제일 3일 전까지 해지하시면 무료로 취소됩니다. 다음 결제일이 12월 20일이면 그 3일 전까지 해지해 주세요. 결제일 이후 해지는 소급 적용되지 않으니 미리 신청해 주시기 바랍니다.",
+      "resolution_code": "MEM-SUBSCRIPTION-CANCEL-DEADLINE",
+      "correct": true,
+      "autonomous_correct": true,
+      "outcome": "solved",
+      "wall_ms": 1444.42,
+      "retrieval_ms": 1442.51,
+      "input_tokens": 1731,
+      "output_tokens": 193,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "human_steps": 0,
+      "retrieval": {
+        "match_quality": "mid",
+        "knowledge_base_hits": 6,
+        "memory_hits": 0,
+        "conversation_hits": 0,
+        "top_distance": 0.2616,
+        "token_savings": 6000,
+        "query": "정기구독 해지 시점 문의 미도리 케어를 그만두려고요. 다음 결제일이 12월 20일인데 언제까지 해지해야 하나요? [subscription]",
+        "cached": false
+      }
+    }
+  ]
+}
